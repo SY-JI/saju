@@ -17,15 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#141011;--bg2:#1f191a;--ink:#f1ebe2;--sub:#b3a9a1;--line:#f1ebe226;--pearl:linear-gradient(105deg,#f6f0e6,#d5e7e2 30%,#e6dbe8 58%,#f5e6d8 80%,#cfe2e4);--low:#e79a86;--serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif}
-html[data-t=year]{--bg:#4a1212;--bg2:#5a1a18;--sub:#d9b8ae;--low:#ffc0ae}
+:root{color-scheme:dark;--bg:#141011;--bg2:#1f191a;--ink:#f1ebe2;--sub:#b3a9a1;--line:#f1ebe226;--pearl:linear-gradient(105deg,#fffaf0,#fbeccb 50%,#e9cf9f);--low:#e79a86;--serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
 body{color:var(--ink);font:17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit;color:inherit;border-radius:0}
 button,summary,label,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{cursor:pointer;border:0;background:none;padding:0}
-:focus-visible{outline:2px solid #d5e7e2;outline-offset:3px}
+:focus-visible{outline:2px solid #f3dfb8;outline-offset:3px}
 .hidden{display:none!important}
 svg{display:block}
 .wrap{max-width:520px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left)) 56px}
@@ -54,16 +53,21 @@ option{background:#1f191a;color:#f1ebe2}
 .seg button{min-height:48px;color:var(--sub);border-bottom:1px solid #f1ebe233}
 .seg .on{color:var(--ink);font-weight:600;border-bottom:2px solid;border-image:var(--pearl) 1}
 .chk{display:flex;align-items:center;gap:10px;min-height:48px}
-.chk input{width:22px;height:22px;accent-color:#d5e7e2}
+.chk input{width:22px;height:22px;accent-color:#f3dfb8}
 .btn{display:grid;place-items:center;width:100%;min-height:58px;margin-top:28px;background:var(--pearl);color:#1b1516;font-family:var(--serif);font-size:19px;font-weight:700;text-decoration:none;border-radius:2px}
 .btn:active{opacity:.85}
 .btn.sub{background:none;color:var(--ink);border:1px solid #f1ebe255;font:500 16px "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;min-height:52px;margin-top:10px}
 .link{padding:10px 8px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .err{color:var(--low);margin-top:10px}.bad button{border-bottom-color:var(--low)}
+.time{display:grid;grid-template-columns:1.4fr 1fr;gap:0 24px}.time.one{grid-template-columns:1fr}
+.hint{font-size:15px;line-height:1.55;color:var(--sub);margin-top:10px}
 .form .note{margin-top:14px;text-align:center}
 
+/* 작은 폰에서는 첫 화면 그림을 줄여 버튼이 빨리 보이게 */
+@media(max-height:760px){#home .art{width:58%;margin:0 auto -12px}h1{font-size:28px}.form{margin-top:14px}.q{margin-top:14px}#birth{min-height:48px;font-size:24px}#home input[type=text],#home select{min-height:46px}#home .btn{margin-top:20px;min-height:54px}}
+
 /* 탭 */
-.tabs{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:9;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--line)}
 .tabs button{min-height:56px;color:var(--sub);position:relative}
 .tabs .on{color:var(--ink);font-weight:600}
 .tabs .on::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:var(--pearl)}
@@ -76,7 +80,7 @@ option{background:#1f191a;color:#f1ebe2}
 .dn small{display:block;font:400 15px/1.5 "IBM Plex Sans KR",sans-serif;color:var(--sub)}
 .turn{min-height:56px;font-size:15px;color:var(--sub)}
 .turn svg{width:22px;height:22px;margin:0 auto 2px;color:var(--ink)}
-.moon{width:min(56vw,230px);margin:12px auto 10px;animation:rise .7s ease-out}
+.moon{width:min(86vw,340px);margin:0 auto -6px;animation:rise .7s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.moon{animation:none}}
 .hero strong{display:block;font-family:var(--serif);font-weight:700;font-size:32px;line-height:1.35;letter-spacing:-.03em;text-wrap:balance}
@@ -85,6 +89,10 @@ option{background:#1f191a;color:#f1ebe2}
 .hero .lead{text-wrap:pretty}
 .hero .t{color:var(--sub)}.hero strong{margin-top:6px}
 .hero .art{margin:8px 0 12px}
+
+.scale{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);max-width:272px;margin:0 auto 20px;padding:0}
+.scale li{display:grid;justify-items:center;gap:3px;font-size:14px;color:var(--sub);opacity:.62}.scale svg{width:20px;height:20px}
+.scale .on{opacity:1;color:#f8e6c2;font-weight:600}.scale .on svg{width:20px;height:20px;filter:drop-shadow(0 0 5px #ffe2b0aa)}
 
 /* 본문 */
 section{padding:36px 0;border-top:1px solid var(--line)}
@@ -135,13 +143,15 @@ details[open]>summary::after{content:"접기"}
 .el span:last-child{text-align:right;color:var(--sub)}
 .near{margin-top:22px;padding:20px;background:var(--bg2);border-radius:2px}
 .near b{display:block;font-family:var(--serif);font-weight:700;font-size:19px;margin-bottom:4px}
+.duo{text-align:center}.duo div+div{border-left:1px solid var(--line)}.duo small{display:block;font-size:15px;color:var(--sub)}.duo b{font-family:var(--serif);font-weight:700;font-size:20px}
+.pr+.pr{margin-top:20px}.pr p{color:var(--sub)}
 .life{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:12px 0;color:var(--sub)}
 .life.now{color:var(--ink);font-weight:600;border-block:1px solid #f1ebe255}
 table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-size:15px;color:var(--sub)}
 td{padding:8px 2px}
 .hj{font-family:var(--serif);font-size:34px;line-height:1.3;color:var(--ink)}
 .hj small{display:block;font:16px "IBM Plex Sans KR",sans-serif;color:var(--sub)}
-.hj.me{box-shadow:inset 0 0 0 1px #d5e7e2}
+.hj.me{box-shadow:inset 0 0 0 1px #f3dfb8}
 .acts{border-top:1px solid var(--line);padding-top:24px}
 .acts .btn{margin-top:14px}
 footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
@@ -155,8 +165,8 @@ footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
 
 <div id="home">
   <div id="homeArt"></div>
-  <h1>오늘 내 운세 어때?</h1>
-  <p>달이 찰수록 운이 좋은 날이에요</p>
+  <h1 id="homeT">오늘 내 운세 어때?</h1>
+  <p id="homeS">달이 찰수록 운이 좋은 날이에요</p>
   <div class="form">
     <button class="btn sub hidden" id="back" type="button" style="margin:0 0 22px">내 결과로 돌아가기</button>
     <label class="q" for="birth">생년월일 8자리</label>
@@ -166,10 +176,10 @@ footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
       <div class="seg" id="sexSeg" role="group" aria-label="성별"><button type="button" data-v="M">남자</button><button type="button" data-v="F">여자</button></div>
     </div>
     <label class="chk hidden" id="leapWrap"><input type="checkbox" id="leap">윤달에 태어났어요</label>
-    <div class="two" style="margin-top:20px">
-      <div><label class="q" for="bh">태어난 시간</label><select id="bh"></select><select id="bmi" aria-label="태어난 분"></select></div>
-      <div><label class="q" for="nick">별명 (안 써도 돼요)</label><input type="text" id="nick" maxlength="10" placeholder="예: 말랑이" autocomplete="off"></div>
-    </div>
+    <label class="q" for="bh">태어난 시간 (몰라도 돼요)</label>
+    <div class="time" id="timeRow"><select id="bh"></select><select id="bmi" aria-label="태어난 분"></select></div>
+    <p class="hint hidden" id="tHint" aria-live="polite"></p>
+    <label class="q" for="nick">별명 (안 써도 돼요)</label><input type="text" id="nick" maxlength="10" placeholder="예: 말랑이" autocomplete="off">
     <div class="err hidden" id="err" role="alert"></div>
     <button class="btn" id="go" type="button">내 운세 보기</button>
     <p class="note">로그인 없어요. 생일은 이 기기에만 저장돼요.</p>
@@ -181,12 +191,14 @@ footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
     <button type="button" data-t="day" class="on">오늘</button>
     <button type="button" data-t="year">2027년</button>
     <button type="button" data-t="me">성격</button>
+    <button type="button" data-t="pair">궁합</button>
   </nav>
   <p id="whose"></p>
   <main>
   <div id="t-day"></div>
   <div id="t-year" class="hidden"></div>
   <div id="t-me" class="hidden"></div>
+  <div id="t-pair" class="hidden"></div>
   </main>
   <div class="acts">
    <button class="btn" id="saveImg" type="button">이미지로 공유하기</button>
@@ -546,25 +558,27 @@ const AREA_HIGH={money:'돈 흐름은 좋은 편이에요. 아래 내용만 챙�
 const AREA_LOW={money:'들어오는 돈보다 나가는 돈이 눈에 띌 수 있어요. 큰 지출과 새 투자는 서두르지 말고, 비상금부터 챙겨 두세요.',work:'일이 생각보다 더디게 풀릴 수 있어요. 새로 벌이기보다 맡은 일을 단단히 마무리하세요. 이직은 다음 자리를 정한 뒤에 움직이는 게 좋아요.',love:'괜한 오해가 생기기 쉬워요. 서운한 말은 하루 참았다가 하고, 먼저 안부를 물어보세요.',health:'큰 탈은 없어도 쉽게 지치는 해예요. 잠을 먼저 챙기고, 건강검진을 미루지 마세요.'};
 const yearNote=k=>DAY_NOTE[k].replace('큰 결정은 내일로 미뤄도 괜찮아요','큰 결정은 시간을 두고 내리세요').replace('한 박자 쉬고 말하세요','대화를 자주 나누세요').replace('약속 잡기 좋아요','관계가 깊어지기 좋아요');
 
-/* ───────── 그림: 자개 조각 ───────── */
-const NACRE=['#f4efe6','#e6ece8','#d6e6e2','#ebe0e5','#dedbea','#f1e6da','#c9deda','#d3cfe2','#faf6ee','#bfd5d5'];
+/* ───────── 그림: 달밤 풍경 ───────── */
 let artId=0;
-// 불규칙한 세모 조각으로 네모 칸을 채워요. 모양(clip)대로 오려 쓰면 자개처럼 보여요.
-function shards(x,y,w,h,c,seed){
-  let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647, nx=Math.ceil(w/c)+1, ny=Math.ceil(h/c)+1, d=NACRE.map(()=>'');
-  const P=[...Array(ny+1)].map((_,j)=>[...Array(nx+1)].map((_,i)=>[(x+(i-.5+r()*.8-.4)*c).toFixed(1),(y+(j-.5+r()*.8-.4)*c).toFixed(1)]));
-  const tri=(a,b,e)=>{d[Math.floor(r()*d.length)]+=`M${a}L${b}L${e}z`;};
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=P[j][i],b=P[j][i+1],e=P[j+1][i],f=P[j+1][i+1];r()<.5?(tri(a,b,e),tri(b,f,e)):(tri(a,b,f),tri(a,f,e));}
-  return d.map((q,i)=>`<path d="${q}" fill="${NACRE[i]}"/>`).join('');
-}
-const inlay=(shape,x,y,w,h,c=15,seed=7,cut='#141011')=>{const id='k'+(++artId);return `<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})" stroke="${cut}" stroke-width=".5" stroke-opacity=".32" stroke-linejoin="round">${shards(x,y,w,h,c,seed)}</g>`;};
 // 달: f=0 그믐, 1 보름
 function phase(cx,cy,r,f){if(f>.985)return `M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;return `M${cx} ${cy-r}A${r} ${r} 0 0 1 ${cx} ${cy+r}A${(r*Math.abs(1-2*f)).toFixed(2)} ${r} 0 0 ${f>.5?1:0} ${cx} ${cy-r}z`;}
 const FULL=[.16,.5,.76,1]; // 조심, 보통, 좋음, 최고
-const moonIn=(cx,cy,r,f,cut)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f1ebe20d" stroke="#f1ebe240" stroke-width="1"/>`+inlay(`<path d="${phase(cx,cy,r,f)}"/>`,cx-r,cy-r,2*r,2*r,r/5.4,11,cut);
-const bigMoon=(l,v)=>`<svg class="moon" viewBox="0 0 260 260" role="img" aria-label="오늘의 운 ${v}점, ${LV_WORD[l]}"><g transform="rotate(18 130 130)">${moonIn(130,130,124,FULL[l])}</g></svg>`;
-const sky=l=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="${phase(14,14,12.5,FULL[l])}" fill="#ece8e4" transform="rotate(18 14 14)"/></svg>`;
-const IC_O='<svg viewBox="0 0 30 30" fill="none" stroke="#d5e7e2" stroke-width="2" aria-hidden="true"><circle cx="15" cy="15" r="11"/></svg>';
+// 진짜 달처럼: 둥근 빛 + 얼룩(달토끼) + 부드러운 그림자 경계. 달이 다 차야 토끼가 온전히 보여요
+const RABBIT='<g fill="#8f8078"><ellipse cx="-24" cy="30" rx="27" ry="25"/><circle cx="-14" cy="-6" r="17"/><ellipse cx="-29" cy="-40" rx="7.5" ry="25" transform="rotate(-20 -29 -40)"/><ellipse cx="-9" cy="-42" rx="7.5" ry="25" transform="rotate(3 -9 -42)"/><circle cx="-51" cy="37" r="8"/><path d="M-12 8q18 0 34-14l5 8q-16 18-36 20z"/><path d="M-30 46h34q8 0 8 9h-46z"/><path d="M20-44h14v24h-3.500v34h-7v-34H20z"/><path d="M8 20h38q-2 20-12 24v6h9v8H11v-8h9v-6q-10-4-12-24z"/></g>';
+function moonIn(cx,cy,r,f){
+  const n='m'+(++artId), k=r/100, ph=(q,o)=>`<path d="${phase(0,0,101,Math.max(.02,Math.min(1,q)))}" fill="#fff" fill-opacity="${o}"/>`;
+  return `<defs><radialGradient id="${n}h"><stop offset=".75" stop-color="#ffe9bf" stop-opacity="${(.12+.4*f).toFixed(2)}"/><stop offset=".86" stop-color="#ffe2b0" stop-opacity="${(.03+.13*f).toFixed(2)}"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${n}s" cx=".6" cy=".36" r=".78"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#fbeccb"/><stop offset=".85" stop-color="#e9cf9f"/><stop offset="1" stop-color="#cfae7c"/></radialGradient>
+  <mask id="${n}k" maskUnits="userSpaceOnUse" x="-102" y="-102" width="204" height="204"><g transform="rotate(18)">${f>.985?ph(1,1):[...Array(14).keys()].map(i=>ph(f+.05-i*.0075,.2)).join("")+ph(f-.055,1)}</g></mask></defs>
+  <circle cx="${cx}" cy="${cy}" r="${r*1.3}" fill="url(#${n}h)"/>
+  <g transform="translate(${cx} ${cy}) scale(${k})"><circle r="100" fill="#2a2323"/><g opacity=".13">${RABBIT}</g><circle r="99.500" fill="none" stroke="#fbeccb" stroke-opacity=".22"/>
+  <g mask="url(#${n}k)"><circle r="100" fill="url(#${n}s)"/><g fill="#b99c74" fill-opacity=".2"><circle cx="58" cy="-44" r="15"/><circle cx="70" cy="-8" r="7"/><circle cx="-66" cy="-34" r="12"/><circle cx="34" cy="76" r="9"/><circle cx="-44" cy="74" r="7"/><circle cx="8" cy="-82" r="8"/><circle cx="68" cy="40" r="11"/><circle cx="-80" cy="8" r="6"/></g><g opacity=".5">${RABBIT}</g></g></g>`;
+}
+const STARS='<g fill="#fbeccb"><circle cx="30" cy="52" r="1.500"/><circle cx="292" cy="38" r="1.800"/><circle cx="300" cy="196" r="1.300"/><circle cx="18" cy="178" r="1.700"/><circle cx="60" cy="232" r="1.200"/><circle cx="262" cy="244" r="1.500"/><circle cx="66" cy="18" r="1.100"/></g>';
+const MOON_N=['초승달','반달','차오르는 달','보름달'];
+const bigMoon=(l,v)=>`<svg class="moon" viewBox="0 0 320 264" role="img" aria-label="${MOON_N[l]}, 오늘의 운 ${v}점, ${LV_WORD[l]}">${STARS}${moonIn(160,132,98,FULL[l])}</svg>`;
+const moonScale=l=>`<ol class="scale" aria-label="달이 찰수록 운이 좋아요">${LV_WORD.map((w,i)=>`<li${i===l?' class="on" aria-current="true"':''}>${sky(i)}<span>${w}</span></li>`).join('')}</ol>`;const sky=l=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="${phase(14,14,12.5,FULL[l])}" fill="#f8e6c2" transform="rotate(18 14 14)"/></svg>`;
+const IC_O='<svg viewBox="0 0 30 30" fill="none" stroke="#f3dfb8" stroke-width="2" aria-hidden="true"><circle cx="15" cy="15" r="11"/></svg>';
 const IC_X='<svg viewBox="0 0 30 30" fill="none" stroke="#e79a86" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l18 18M24 6L6 24"/></svg>';
 const ARW=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d<0?'M15 4l-8 8 8 8':'M9 4l8 8-8 8'}"/></svg>`;
 const HOME_ART=()=>`<svg class="art" viewBox="0 0 400 236" aria-hidden="true">${moonIn(200,104,74,1)}
@@ -572,28 +586,40 @@ const HOME_ART=()=>`<svg class="art" viewBox="0 0 400 236" aria-hidden="true">${
 <path d="M0 226q60-34 118-16 60-24 112 4 60-30 170 8v14H0z" fill="#141011"/><path d="M0 226q60-34 118-16 60-24 112 4 60-30 170 8" fill="none" stroke="#e3ece7" stroke-opacity=".35"/>
 <g fill="none" stroke="#e3ece7" stroke-opacity=".55" stroke-linecap="round"><path d="M34 84h64q14 0 14-11t-12-11q-11 0-11 9t8 7M18 96h72"/><path d="M366 56h-54q-13 0-13-10t11-10q10 0 10 8t-7 6M382 68h-62"/></g></svg>`;
 // 모양 [자개로 채울 도형, 바탕색으로 그을 선]
-const curl=(x,y)=>`M${x} ${y}a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-15 11.6`;
-const HORN='M88 80c-24-16-44 0-40 22 4 18 28 18 28 2 0-10-12-12-14-3M132 80c24-16 44 0 40 22-4 18-28 18-28 2 0-10 12-12 14-3';
-const SHEEP=['<circle cx="136" cy="112" r="30"/><circle cx="158" cy="80" r="32"/><circle cx="198" cy="70" r="34"/><circle cx="238" cy="84" r="32"/><circle cx="256" cy="116" r="28"/><circle cx="214" cy="124" r="36"/><circle cx="168" cy="126" r="34"/><path d="M150 146h13l-3 34 2 18h-11l1-18zM176 150h13l-3 30 2 18h-11l1-18zM212 150h13l-3 30 2 18h-11l1-18zM238 142h13l-3 38 2 18h-11l1-18z"/>',
- curl(196,66)+curl(236,88)+curl(204,116)+curl(246,128),
- cut=>`<path d="M80 88q4-26 30-26t30 26q2 46-30 56-32-10-30-56z" fill="${cut}"/>${inlay('<path d="M88 90q3-20 22-20t22 20q2 36-22 45-24-9-22-45zM90 66q6-18 20-12 14-6 20 12-8 12-20 6-12 6-20-6z"/>',84,48,52,90,9,5,cut)}
- <g fill="none" stroke-linecap="round"><path d="${HORN}" stroke="${cut}" stroke-width="15"/><path d="${HORN}" stroke="#d6e6e2" stroke-width="9"/><path d="${HORN}" stroke="${cut}" stroke-opacity=".45" stroke-width="9" stroke-linecap="butt" stroke-dasharray=".8 6"/>
- <path d="M97 97q4-5 8 0M115 97q4-5 8 0M105 120q5 4 10 0" stroke="${cut}" stroke-width="2.4"/></g>`];
-const YEAR_ART=l=>{const cut='#4a1212';return `<g opacity=".26" transform="rotate(18 190 104)">${moonIn(190,104,100,FULL[l],cut)}</g><g fill="${cut}" stroke="${cut}" stroke-width="9" stroke-linejoin="round">${SHEEP[0]}</g>${motif(SHEEP,cut)}`;};
-const wave=y=>`<path d="M20 ${y}q25-26 50 0t50 0 50 0 50 0 50 0 50 0v17q-25 26-50 0t-50 0-50 0-50 0-50 0-50 0z"/>`;
-const DM_PIC=[
- ['<path d="M160 206q8-46-8-76l14-8q6 14 8 22 6-20 24-30l8 10q-26 24-20 82z"/><ellipse cx="170" cy="50" rx="62" ry="24"/><ellipse cx="112" cy="92" rx="54" ry="21"/><ellipse cx="226" cy="90" rx="58" ry="22"/><ellipse cx="170" cy="112" rx="38" ry="15"/>','M120 58q50-20 100 0M72 98q40-16 80 0M180 96q44-16 90 0M142 116q28-10 56 0M170 28v30M112 74v28M226 70v30'],
- ['<path d="M166 206q2-40-1-76h9q4 36 1 76zM166 190q-46 0-54-42 48 2 54 42zM173 176q46 0 54-42-48 2-54 42z"/><ellipse cx="170" cy="42" rx="22" ry="30"/><ellipse cx="170" cy="42" rx="22" ry="30" transform="rotate(72 170 78)"/><ellipse cx="170" cy="42" rx="22" ry="30" transform="rotate(144 170 78)"/><ellipse cx="170" cy="42" rx="22" ry="30" transform="rotate(216 170 78)"/><ellipse cx="170" cy="42" rx="22" ry="30" transform="rotate(288 170 78)"/>','M154 78a16 16 0 1 0 32 0a16 16 0 1 0-32 0M170 62V26M185 73l35-11M179 91l22 30M161 91l-22 30M155 73l-35-11M164 188q-26-14-46-34M176 174q26-14 46-34'],
- ['<circle cx="170" cy="112" r="56"/><path d="M166 6h8v38h-8zM166 180h8v38h-8zM64 108h38v8H64zM238 108h38v8h-38zM92 40l6-6 27 27-6 6zM215 163l6-6 27 27-6 6zM248 40l-6-6-27 27 6 6zM125 163l-6-6-27 27 6 6z"/>','M130 112a40 40 0 1 0 80 0a40 40 0 1 0-80 0'],
- ['<path d="M170 14q36 42 20 72-20 22-40 0-16-30 20-72z"/><path d="M146 110h48v84h-48zM108 200h124v10H108z"/>','M170 48q16 22 8 36-8 8-16 0-8-14 8-36M146 126q10 14 18 2 8 18 16-2 6 10 14 0'],
- ['<path d="M10 206L82 96l46 58 42-124 44 124 46-58 70 110z"/><circle cx="276" cy="44" r="20"/><circle cx="64" cy="44" r="20"/>','M82 96q-8 60 14 110M170 30q-14 90 8 176M170 30q22 50 40 176M260 96q10 60-8 110M10 206L82 96l46 58 42-124 44 124 46-58 70 110M128 154l-18 52M214 154l20 52'],
- ['<path d="M20 206q30-86 150-92 120 6 150 92z"/><path d="M168 112V56h4v56zM168 74q-26-2-28-28 28 2 28 28zM172 74q26-2 28-28-28 2-28 28zM106 118V84h4v34zM106 94q-18-2-20-20 20 2 20 20zM110 94q18-2 20-20-20 2-20 20zM230 118V84h4v34zM230 94q-18-2-20-20 20 2 20 20zM234 94q18-2 20-20-20 2-20 20z"/>','M170 114v92M140 116q-34 30-46 90M200 116q34 30 46 90M110 122q-44 30-60 84M230 122q44 30 60 84'],
- ['<path d="M70 200l22-88 56-60 74 16 48 74-12 58z"/>','M92 112l54 12 40-20 36-36M146 124l-16 76M186 104l84 38M186 104l14 96M148 52l-2 72'],
- ['<path d="M100 46h140l44 52-114 110L56 98z"/>','M56 98h228M100 46l28 52 42-52 42 52 28-52M128 98l42 110 42-110'],
- ['<circle cx="170" cy="42" r="30"/>'+[92,122,152,182].map(wave).join(''),''],
- ['<path d="M104 116a34 34 0 0 1 2-68 48 48 0 0 1 90-10 38 38 0 0 1 44 78z"/><path d="M112 134q16 26 0 36-16-10 0-36zM170 134q16 26 0 36-16-10 0-36zM228 134q16 26 0 36-16-10 0-36zM141 172q16 26 0 36-16-10 0-36zM199 172q16 26 0 36-16-10 0-36z"/>','M88 96q-6-26 18-28t18 20-18 10M150 92q-8-34 24-36t24 28-26 10M216 98q-6-22 14-24t16 18']];
-const motif=([s,l,over],cut='#141011')=>`${inlay(s,0,0,340,216,17,23,cut)}<path d="${l}" fill="none" stroke="${cut}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${over?over(cut):''}`;
-const frame=a=>`<svg class="art" viewBox="0 0 340 216" aria-hidden="true">${a}</svg>`;
+// 2027년 그림: 달밤 언덕 위의 양. 달은 그해 운만큼 차요
+const YEAR_ART=l=>{const n='y'+(++artId);return `<defs><radialGradient id="${n}w" gradientUnits="userSpaceOnUse" cx="176" cy="84" r="112"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#fbeccb"/><stop offset="1" stop-color="#d9bb88"/></radialGradient></defs>
+<g fill="#fbeccb"><circle cx="34" cy="40" r="1.500"/><circle cx="78" cy="22" r="1.200"/><circle cx="142" cy="30" r="1.600"/><circle cx="182" cy="14" r="1.100"/><circle cx="318" cy="118" r="1.500"/><circle cx="20" cy="104" r="1.200"/><circle cx="296" cy="146" r="1.100"/></g>
+${moonIn(262,58,40,FULL[l])}
+<g fill="#b8966a"><rect x="136" y="150" width="11" height="42" rx="5"/><rect x="192" y="150" width="11" height="42" rx="5"/></g><g fill="#d2b082"><rect x="122" y="152" width="11" height="42" rx="5"/><rect x="178" y="152" width="11" height="42" rx="5"/></g>
+<g fill="url(#${n}w)"><ellipse cx="162" cy="122" rx="54" ry="36"/><circle cx="122" cy="112" r="24"/><circle cx="142" cy="94" r="25"/><circle cx="172" cy="88" r="26"/><circle cx="200" cy="102" r="25"/><circle cx="212" cy="126" r="21"/><circle cx="196" cy="146" r="21"/><circle cx="166" cy="152" r="21"/><circle cx="136" cy="148" r="21"/><circle cx="116" cy="134" r="19"/></g>
+<g fill="none" stroke="#c9a670" stroke-opacity=".6" stroke-width="2.200" stroke-linecap="round"><path d="M150 98q8-10 17-2M182 110q9-9 17 0M152 130q9-9 17 0M186 136q8-8 15 0M168 80q7-7 14 0"/></g>
+<g><path d="M80 104q-18-6-24 6 12 10 25 4zM114 104q17-8 25 2-10 12-24 8z" fill="#b98f62"/><path d="M78 100q0-20 20-20t20 20q0 40-20 42-20-2-20-42z" fill="#dcb98a"/>
+<g fill="url(#${n}w)"><circle cx="84" cy="88" r="10"/><circle cx="98" cy="81" r="12"/><circle cx="112" cy="88" r="10"/></g>
+<g fill="none" stroke="#3a2a22" stroke-width="2.400" stroke-linecap="round"><path d="M85 112q4 4 8 0M103 112q4 4 8 0M94 129q4 4 8 0"/></g></g>
+<path d="M0 206q74-32 164-20 96 12 176-10v40H0z" fill="#141011"/><path d="M0 206q74-32 164-20 96 12 176-10" fill="none" stroke="#fbeccb" stroke-opacity=".6" stroke-width="1.500"/>
+<path d="M40 191q-1-8-5-12M42 190q1-9 6-13M246 189q-1-8-5-12M248 189q1-9 6-13M296 183q0-7-3-10M298 183q1-7 5-10" fill="none" stroke="#fbeccb" stroke-opacity=".5" stroke-width="1.400" stroke-linecap="round"/>`;};// 타고난 모습 열 가지. 모두 같은 달밤 풍경이에요 (W 밝은 빛, B 중간, D 그늘, K 선)
+const ME_ART=t=>{
+  const n='p'+(++artId),W=`url(#${n}w)`,B='#d9bb88',D='#b08c5e',K='#3a2a22',L='#fffaf0',cs=(f,...a)=>`<g fill="${f}">${a.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+  const p=(f,d)=>`<path fill="${f}" d="${d}"/>`, ln=(d,c=D,w=2.2)=>`<path fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+  const glow=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${n}g)"/>`, star=(x,y,s)=>`<path fill="${L}" d="M${x} ${y-s}q${s*.14} ${s*.86} ${s} ${s}q${-s*.86} ${s*.14} ${-s} ${s}q${-s*.14} ${-s*.86} ${-s} ${-s}q${s*.86} ${-s*.14} ${s} ${-s}z"/>`;
+  const hill=`<path d="M0 204q74-24 164-18 96 10 176-8v40H0z" fill="#141011"/>`+ln('M0 204q74-24 164-18 96 10 176-8','#fbeccb99',1.5);
+  const sky=cs('#fbeccb',[36,40,1.5],[70,18,1.2],[306,30,1.6],[318,96,1.2],[24,112,1.3],[276,14,1.1]);
+  const leaf=(x,y,s)=>p(W,`M${x} ${y}q${-s*.2} ${-s} ${-s*1.2} ${-s*.9}q${s*.1} ${s} ${s*1.2} ${s*.9}zM${x} ${y}q${s*.2} ${-s} ${s*1.2} ${-s*.9}q${-s*.1} ${s} ${-s*1.2} ${s*.9}z`);
+  const drop=(x,y,s,f)=>p(f,`M${x} ${y}q${s} ${s*1.4} 0 ${s*2}q${-s} ${-s*.6} 0 ${-s*2}z`);
+  const A=[
+   ()=>p(D,'M158 194q8-34 2-74h22q-4 40 6 74z')+ln('M170 140l-26-24M172 132l28-24',D,7)+cs(W,[126,92,30],[156,66,34],[194,62,33],[220,92,30],[176,96,36],[146,112,24],[204,114,24])+ln('M132 88q9-10 18 0M176 58q9-10 18 0M200 92q9-10 18 0M160 98q9-10 18 0')+hill,
+   ()=>ln('M170 196q-4-40 0-92',D,5)+p(B,'M169 172q-40 2-50-32 44-2 50 32zM171 152q40 2 50-32-44-2-50 32z')+[0,72,144,216,288].map(r=>`<ellipse cx="170" cy="48" rx="18" ry="27" fill="${W}" stroke="${B}" stroke-width="1.200" transform="rotate(${r} 170 78)"/>`).join('')+cs(D,[170,78,11])+cs(L,[166,75,2],[173,74,2],[170,82,2])+ln('M240 190q-6-30 10-42 14-6 14 6-2 8-9 4M96 194q4-24-8-34-12-6-13 5 2 7 8 4',B,3)+hill,
+   ()=>glow(170,112,104)+cs(W,[170,130,54])+ln([...Array(9).keys()].map(i=>{const a=Math.PI*(1+i/8),c=Math.cos(a),s=Math.sin(a),e=i%2?88:98;return `M${(170+68*c).toFixed(1)} ${(130+68*s).toFixed(1)}L${(170+e*c).toFixed(1)} ${(130+e*s).toFixed(1)}`;}).join(''),'#fbeccb',5)+p('#141011','M0 176q50-34 100-14 34-26 74 2 40-28 82 0 44-18 84 10v42H0z')+ln('M0 176q50-34 100-14 34-26 74 2 40-28 82 0 44-18 84 10','#fbeccb99',1.5),
+   ()=>glow(170,66,64)+p(W,'M146 116q24-8 48 0v72h-48z')+p(L,'M146 116q24-8 48 0 0 8-6 8t-6 12q-5 0-5-10t-9-2q-1 20-7 20t-6-18q-9 0-9-10z')+ln('M170 112V96',K,2.6)+p('#f0b45c','M170 26q28 36 14 60-14 16-28 0-14-24 14-60z')+p(L,'M170 56q12 18 6 29-6 7-12 0-6-11 6-29z')+p(B,'M118 186h104q-4 14-22 14h-60q-18 0-22-14z')+star(72,70,12)+star(272,58,14)+star(254,122,8)+star(98,130,7),
+   ()=>cs(W,[276,42,17])+p(D,'M128 200l86-112 24 28 18-20 84 104z')+p('#8b6c48','M0 200l72-88 26 24 20-18 70 82z')+p(W,'M52 200L160 32l108 168z')+p(B,'M160 32l108 168h-72l-22-54 12-34-22-34z')+p(L,'M160 32l28 44-13 10-11-9-10 14-10-12-12 0z')+hill,
+   ()=>p(W,'M0 206q60-66 170-66t170 66v10H0z')+ln('M170 140v76M148 141q-36 26-62 75M192 141q36 26 62 75M126 145q-60 20-108 64M214 145q60 20 108 64',D,3)+[[170,136,24],[108,148,18],[232,148,18],[58,170,15],[282,170,15]].map(([x,y,s])=>ln(`M${x} ${y}v${-s*.9}`,B,3)+leaf(x,y-s*.8,s)).join(''),
+   ()=>p(D,'M86 196l14-70 36 14 6 56z')+p(W,'M100 126l44-68 40 34-48 48z')+p(L,'M144 58l56-18 30 34-46 18z')+p(B,'M136 140l48-48 24 104h-66z')+p('#c4a171','M184 92l46-18 36 54-20 68h-38z')+p(D,'M230 74l36 54-20 68 26 0 6-62z')+p(B,'M52 196q2-20 20-22 18 2 22 22zM258 196q4-16 18-16t18 16z')+star(216,30,9)+hill,
+   ()=>glow(170,112,104)+p(L,'M118 56h52l-26 40z')+p(W,'M170 56h52l-26 40z')+p(B,'M118 56l26 40H78zM222 56l-26 40h66z')+p('#f3dfb8','M144 96l26-40 26 40z')+p(W,'M78 96h66l26 92z')+p(L,'M144 96h52l-26 92z')+p(D,'M196 96h66l-92 92z')+star(76,52,13)+star(270,150,11)+star(256,40,8),
+   ()=>cs(W,[170,64,34])+[[118,W,0],[140,B,-28],[162,'#c4a171',-8],[184,D,-34]].map(([y,f,x])=>p(f,`M${x-20} ${y}`+'q24-20 48 0t48 0'.repeat(5)+'v110H-60z')).join('')+ln('M156 110h28M150 128h22M168 148h26',L,3),
+   ()=>cs(B,[118,92,24],[226,92,24])+cs(W,[132,78,28],[170,62,36],[208,78,28],[150,96,26],[190,96,26])+`<rect x="112" y="84" width="122" height="36" rx="18" fill="${W}"/>`+ln('M140 74q9-10 18 0M182 62q9-10 18 0M166 96q9-10 18 0')+drop(126,132,9,W)+drop(170,136,11,W)+drop(214,132,9,W)+drop(148,158,8,B)+drop(192,158,8,B)+hill
+  ];
+  return `<defs><radialGradient id="${n}w" gradientUnits="userSpaceOnUse" cx="170" cy="50" r="170"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#fbeccb"/><stop offset="1" stop-color="#d9bb88"/></radialGradient><radialGradient id="${n}g"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".55"/><stop offset=".55" stop-color="#ffdf9e" stop-opacity=".16"/><stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/></radialGradient></defs>${sky}${A[t]()}`;
+};const frame=a=>`<svg class="art" viewBox="0 0 340 216" aria-hidden="true">${a}</svg>`;
 
 /* ───────── 화면 ───────── */
 const $=id=>document.getElementById(id);
@@ -606,7 +632,8 @@ const WD='일월화수목금토';
 function showTab(t){
   TAB=t;document.documentElement.dataset.t=t;
   [...$('tabs').children].forEach(x=>{x.classList.toggle('on',x.dataset.t===t);x.setAttribute('aria-current',x.dataset.t===t);});
-  for(const k of ['day','year','me'])$('t-'+k).classList.toggle('hidden',k!==t);
+  for(const k of ['day','year','me','pair'])$('t-'+k).classList.toggle('hidden',k!==t);
+  for(const k of ['saveImg','copyTxt'])$(k).classList.toggle('hidden',t==='pair'&&!MATE);
 }
 function showForm(on){document.documentElement.dataset.t=on?'':TAB;$('home').classList.toggle('hidden',!on);$('result').classList.toggle('hidden',on);window.scrollTo(0,0);}
 const digits=()=>$('birth').value.replace(/\D/g,'').slice(0,8);
@@ -614,21 +641,31 @@ function fmtBirth(){const d=digits();$('birth').value=[d.slice(0,4),d.slice(4,6)
 const hourName=h=>h===0?'밤 12시 (0시)':h===12?'낮 12시':(h<6?'새벽 ':h<12?'오전 ':h<18?'오후 ':h<21?'저녁 ':'밤 ')+(h%12||12)+'시';
 function pickSeg(id,v){[...$(id).children].forEach(x=>{x.classList.toggle('on',x.dataset.v===v);x.setAttribute('aria-pressed',x.dataset.v===v);});
   if(id==='sexSeg'){state.sex=v;if(v&&$('sexSeg').classList.contains('bad'))showErr('');}else{state.cal=v;$('leapWrap').classList.toggle('hidden',v!=='lunar');}}
-function timeUI(){$('bmi').classList.toggle('hidden',$('bh').value==='');}
+function timeUI(){
+  const un=$('bh').value==='';$('bmi').classList.toggle('hidden',un);$('timeRow').classList.toggle('one',un);
+  // 사주의 시간은 두 시간마다 바뀌어요. 바뀌는 때와 10분 안쪽이면 알려 줘요
+  let near=false;
+  if(!un){const b=digits();let y=+b.slice(0,4),m=+b.slice(4,6),d=+b.slice(6),s=null;
+    if(b.length!==8||y<1900||m<1||m>12||d<1||d>31||state.cal==='lunar'){y=2000;m=1;d=1;}
+    s=buildChart({y,m,d,h:+$('bh').value,mi:+$('bmi').value,sex:'M',lmt:true,yaja:true}).solarClock;
+    const t=s.h*60+s.mi,x=(t+60)%120;near=Math.min(x,120-x,t,1440-t)<=10;}
+  $('tHint').textContent=near?'몇 분 차이로 결과가 달라지는 시간이에요. 출생증명서나 부모님께 확인하면 더 정확해요.':'';$('tHint').classList.toggle('hidden',!near);
+}
 function initForm(){
   $('homeArt').innerHTML=HOME_ART();
   $('bh').innerHTML='<option value="">몰라요</option>'+[...Array(24).keys()].map(h=>`<option value="${h}">${hourName(h)}</option>`).join('');
-  $('bmi').innerHTML=[0,10,20,30,40,50].map(m=>`<option value="${m}">${m}분</option>`).join('');
+  $('bmi').innerHTML=[...Array(60).keys()].map(m=>`<option value="${m}">${m}분</option>`).join('');
   $('birth').addEventListener('input',e=>{if(/delete/.test(e.inputType||''))return;
     const el=e.target,n=el.value.slice(0,el.selectionStart).replace(/\D/g,'').length;fmtBirth(); // 가운데 숫자를 고쳐도 커서가 제자리에 있게
     const v=el.value;let p=0,k=0;while(p<v.length&&k<n)if(/\d/.test(v[p++]))k++;if(n>=digits().length)p=v.length;el.setSelectionRange(p,p);});
   $('birth').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
   history.replaceState({v:'f'},'');
   addEventListener('popstate',e=>{if(CUR)showForm((e.state||{}).v!=='r');});
-  $('bh').onchange=timeUI;
+  $('bh').onchange=$('bmi').onchange=timeUI;$('birth').addEventListener('change',timeUI);
   for(const id of ['sexSeg','calSeg'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickSeg(id,b.dataset.v);});
   $('go').onclick=()=>run();
-  $('again').onclick=()=>{OTHER=true;$('birth').value='';$('nick').value='';$('leap').checked=false;$('bh').value='';timeUI();pickSeg('sexSeg','');pickSeg('calSeg','solar');openForm('내 결과로 돌아가기',()=>{if(!loadMe())toast('저장된 내 생일이 없어요');});};
+  $('again').onclick=()=>{OTHER=true;PAIRING=false;$('birth').value='';$('nick').value='';$('leap').checked=false;$('bh').value='';timeUI();pickSeg('sexSeg','');pickSeg('calSeg','solar');openForm('내 결과로 돌아가기',()=>{if(!loadMe())toast('저장된 내 생일이 없어요');});};
+  $('t-pair').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='link')sendLink();else{$('again').click();PAIRING=true;homeText();}};
   $('mine').onclick=()=>{if(!loadMe())toast('저장된 내 생일이 없어요');};
   $('whose').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='me')loadMe();else{fillMe();openForm('고치지 않고 돌아가기',()=>history.back());}};
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.t==='day'&&CUR.day.ds!==todayKR())renderDay(todayKR());showTab(b.dataset.t);window.scrollTo(0,0);}};
@@ -641,12 +678,13 @@ function initForm(){
   $('t-year').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)showMonth(+b.dataset.m);});
   $('saveImg').onclick=shareImage;$('copyTxt').onclick=copyText;
   if(PROJECT_POST_URL){$('voteBtn').href=PROJECT_POST_URL;$('voteBtn').classList.remove('hidden');}
-  timeUI();loadMe();
+  addEventListener('hashchange',()=>{if(readMate())location.reload();});
+  MATE=readMate();homeText();timeUI();loadMe();
 }
-function openForm(label,fn){$('back').textContent=label;$('back').onclick=fn;$('back').classList.remove('hidden');showErr('');showForm(true);history.pushState({v:'f'},'');}
+function openForm(label,fn){homeText();$('back').textContent=label;$('back').onclick=fn;$('back').classList.remove('hidden');showErr('');showForm(true);history.pushState({v:'f'},'');}
 function fillMe(){
   let s=null;try{s=JSON.parse(localStorage.getItem('saju.v3')||'null');}catch(e){}
-  OTHER=false;if(!s||!s.b)return false;
+  OTHER=false;PAIRING=false;if(!s||!s.b)return false;
   $('nick').value=s.nick||'';$('birth').value=s.b;fmtBirth();$('leap').checked=!!s.leap;pickSeg('sexSeg',s.sex);pickSeg('calSeg',s.cal);
   if(s.h!=null){$('bh').value=s.h;$('bmi').value=s.mi;}else $('bh').value='';
   timeUI();return true;
@@ -680,11 +718,14 @@ function run(auto){
   if(!OTHER)try{localStorage.setItem('saju.v3',JSON.stringify({nick:inp.nick,b,h,mi,sex:state.sex,cal:state.cal,leap:$('leap').checked}));}catch(e){}
   if(document.activeElement)document.activeElement.blur();
   const C=buildChart(inp);
+  if(PAIRING){MATE=profile(C,analyze(C));fillMe();renderPair();showTab('pair');showForm(false);history.pushState({v:'r'},'');return;}
+  if(!OTHER&&MATE&&JSON.stringify(MATE)===JSON.stringify(profile(C,analyze(C))))MATE=null; // 내가 만든 링크를 내가 연 경우
+  const first=!CUR&&MATE;
   CUR={C,A:analyze(C)};
-  renderDay(todayKR());renderYear();renderMe();
+  renderDay(todayKR());renderYear();renderMe();renderPair();
   $('whose').innerHTML=`<b>${inp.nick?hon()+' · ':''}${b.slice(0,4)}년 ${+b.slice(4,6)}월 ${+b.slice(6)}일</b>${lunarIn?' (음력)':''} <button type="button" class="link" data-a="${OTHER?'me':'edit'}">${OTHER?'내 결과로':'고치기'}</button>`;
-  $('again').textContent=OTHER?'또 다른 사람 생일로 보기':'다른 사람 생일로 보기';$('mine').classList.toggle('hidden',!OTHER);
-  showTab('day');showForm(false);history[auto===true&&(history.state||{}).v==='f'&&history.length<2?'replaceState':'pushState']({v:'r'},'');
+  $('again').textContent=OTHER?'또 다른 사람 생일로 보기':'다른 사람 생일로 보기';$('mine').classList.toggle('hidden',!OTHER);document.querySelector('[data-t=pair]').classList.toggle('hidden',OTHER);
+  showTab(first?'pair':'day');showForm(false);history[auto===true&&(history.state||{}).v==='f'&&history.length<2?'replaceState':'pushState']({v:'r'},'');
 }
 
 const rawHon=()=>{const n=CUR.C.inp.nick;return n+(/님$/.test(n)?'':'님');}, hon=()=>esc(rawHon());
@@ -710,7 +751,7 @@ function renderDay(ds){
       <div class="dt">${M}월 ${D}일 ${WD[w]}요일<small>${isT?'오늘':Y+'년'}</small></div>
       <button type="button" class="turn" data-d="${iso(1)}">${ARW(1)}다음날</button></div>
     ${bigMoon(l,R.total)}
-    <p class="note">달이 찰수록 운이 좋아요</p>
+    ${moonScale(l)}
     <strong>${T.head}</strong>
     <p class="score"><b>${R.total}점</b>${T.tag?' · '+T.tag:''}</p>
     <p class="lead">${T.say}</p>    ${isT?'':`<button type="button" class="link" data-d="${todayKR()}">오늘로 돌아가기</button>`}
@@ -748,13 +789,17 @@ function renderYear(){
   const li=R.notes.filter(n=>DAY_NOTE[n.k]).map(n=>yearNote(n.k));
   if(sj!=null)li.push(`${ANIMAL[C.ch.y.b]}띠는 2027년이 삼재(3년 동안 조심하라는 옛말)의 ${['첫해','가운데 해','마지막 해'][sj]}예요. 겁낼 일은 아니고, 무리하지 말라는 뜻이에요.`);
   $('t-year').innerHTML=`
-  <div class="hero"><p class="t">2027년 양의 해, ${who()}에게는</p>${frame(YEAR_ART(l))}<strong>${Q.head}</strong><p class="score"><b>${R.total}점</b>${Q.tag?' · '+Q.tag:''}</p>${Q.say?`<p class="lead">${Q.say}</p>`:''}</div>    <section><h2>한 해 흐름</h2>
+  <div class="hero"><p class="t">2027년 양의 해, ${who()}에게는</p>${frame(YEAR_ART(l))}${moonScale(l)}<strong>${Q.head}</strong><p class="score"><b>${R.total}점</b>${Q.tag?' · '+Q.tag:''}</p>${Q.say?`<p class="lead">${Q.say}</p>`:''}</div>
+    <section>
+      <div class="ox">${IC_O}<div><small>기대되는 달</small><span>${top2.map(mn).join(', ')}</span></div></div>
+      <div class="ox">${IC_X}<div><small>쉬어 가면 좋은 달</small><span>${low2.map(mn).join(', ')}</span></div></div></section>
+    <section><h2>한 해 흐름</h2>
       ${a===b?`<div class="half"><small>일 년 내내</small><p>${TG_TEXT[a].total}</p></div>`:[[a,'상반기'],[b,'하반기']].map(([g,n])=>`<div class="half"><small>${n}</small><b>${half(TG_TEXT[g].h)}</b><p>${half(TG_TEXT[g].total)}</p></div>`).join('')}
       ${li.length?`<ul class="list">${li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>
     <section><h2>돈, 일, 사랑, 건강</h2>${areaRows(R.sc)}
       ${AREAS.map(k=>`<details><summary>${AREA_N[k]} 이야기</summary><div class="in">${level(R.sc[k])===3&&AREA_HIGH[k]?`<p>${AREA_HIGH[k]}</p>`:''}${level(R.sc[k])===0?`<p>${AREA_LOW[k]}</p>`:a===b?`<p>${txt(a,k)}</p>`:`<p><b>상반기</b> ${txt(a,k)}</p><p><b>하반기</b> ${txt(b,k)}</p>`}</div></details>`).join('')}</section>
     <section><h2>달마다 어때요?</h2>
-      <p style="margin-bottom:14px"><b>${top2.map(mn).join(', ')}</b>이 기대되고, <b>${low2.map(mn).join(', ')}</b>은 쉬어 가면 좋아요. 달을 눌러 보세요.</p>
+      <p class="note" style="margin:-10px 0 14px">궁금한 달을 눌러 보세요.</p>
       <div class="mgrid">${months.map(x=>`<button type="button" data-m="${x.k}" aria-label="${mn(x)} ${LV_WORD[level(x.v)]}">${x.m}월${sky(level(x.v))}<span>${LV_WORD[level(x.v)]}</span></button>`).join('')}</div>
       <div class="mtext" id="mtext" aria-live="polite"></div>
       <p class="note" style="margin-top:10px">한 달의 기운은 매달 5~8일쯤 바뀌어요.</p></section>`;
@@ -777,7 +822,7 @@ function renderMe(){
   if(C.inp.h!=null){if(C.off>=540)w.push('한국 시계는 실제 해의 위치보다 약 30분 빨라서, 그만큼 맞춰 계산했어요.');if(C.off===600||C.off===570)w.push('서머타임도 반영했어요.');}
   else w.push('태어난 시간을 몰라서 여섯 글자로만 봤어요.');
   $('t-me').innerHTML=`
-  <div class="hero"><p class="t">${who()}${C.inp.nick?'은':'는'} 타고나길</p>${frame(motif(DM_PIC[A.dm]))}<strong>${nm} 같은 사람</strong><p class="lead" style="margin-top:12px">${desc}</p></div>    <section><h2>${power[0]}</h2><p>${power[1]}</p></section>
+  <div class="hero"><p class="t">${who()}${C.inp.nick?'은':'는'} 타고나길</p>${frame(ME_ART(A.dm))}<strong>${nm} 같은 사람</strong><p class="lead" style="margin-top:12px">${desc}</p></div>    <section><h2>${power[0]}</h2><p>${power[1]}</p></section>
     <section><h2>내 안의 다섯 가지 기운</h2><p style="margin:-6px 0 14px">태어난 날을 나무, 불, 흙, 쇠, 물로 나눠 본 거예요. 많다고 좋고 적다고 나쁜 건 아니에요.</p>
       ${A.cnt.map((n,i)=>`<div class="el"><span>${EL_N[i]}</span><div class="bar">${`<i style="background:${EL_BAR[i]}"></i>`.repeat(n)}</div><span>${n?n+'개':'없음'}</span></div>`).join('')}
       <p style="margin-top:14px">가장 많은 건 <b>${EL_N[max]}</b> 기운이고, 강점은 ${EL_GOOD[max]}.${lack.length?` <b>${lack.map(i=>EL_N[i]).join(', ')}</b> 기운은 없어요.`:''}</p>
@@ -789,21 +834,76 @@ function renderMe(){
       <p class="note" style="margin-top:10px">테두리 친 글자가 나를 뜻해요. ${w.join(' ')}</p></div></details></section>`;
 }
 
+/* ───────── 궁합 ───────── */
+// 링크에는 생일 대신 태어난 날의 글자, 띠, 힘이 되는 기운 두 개, 별명만 들어가요
+let MATE=null, PAIRING=false;
+const profile=(C,A)=>({i:C.ch.d.i,y:C.ch.y.b,f:A.fav,n:C.inp.nick});
+const mateUrl=()=>{const p=profile(CUR.C,CUR.A);return location.href.split('#')[0]+'#g='+[p.i,p.y,...p.f,encodeURIComponent(p.n)].join('.');};
+function readMate(){
+  const m=/^#g=(\d{1,2})\.(\d{1,2})\.([0-4])\.([0-4])\.(.*)$/.exec(location.hash);if(!m||+m[1]>59||+m[2]>11)return null;
+  let n='';try{n=decodeURIComponent(m[5]).trim().slice(0,10);}catch(e){}
+  return {i:+m[1],y:+m[2],f:[+m[3],+m[4]],n};
+}
+const nim=n=>n+(/님$/.test(n)?'':'님');
+const wa=s=>{const c=s.charCodeAt(s.length-1)-44032;return s+(c>=0&&c<11172&&c%28?'과':'와');};
+// 두 사람이 서로 바꿔 봐도 같은 점수가 나와요
+function pairOf(a,b){
+  const p=pillar(a.i),q=pillar(b.i),ea=STEM_EL[p.s],eb=STEM_EL[q.s],df=Math.abs(p.s-q.s),de=mod(eb-ea,5);
+  const pull=df===5?['hap',94]:df===6?['chung',52]:de===0?['same',70]:de===1?['give',80]:de===4?['take',80]:['geuk',60];
+  const r=branchRel(p.b,q.b),yr=branchRel(a.y,b.y),sam=x=>x.some(k=>k.startsWith('삼합'));
+  const ease=r.includes('합')?['hap',92]:r.includes('충')?['chung',48]:sam(r)?['sam',86]:r.includes('원진')?['won',55]:r.includes('형')?['hyung',58]:p.b===q.b?['same',76]:['none',69];
+  const e2=Math.max(40,Math.min(97,ease[1]+(yr.includes('합')||sam(yr)?5:0)-(yr.includes('충')||yr.includes('원진')?4:0)));
+  const ab=b.f.includes(ea),ba=a.f.includes(eb),help=ab&&ba?['both',94]:ab?['i',78]:ba?['u',78]:['none',60];
+  return {sc:[pull[1],e2,help[1]],k:[pull[0],ease[0],help[0]],total:Math.round(pull[1]*.35+e2*.4+help[1]*.25),a:p.s,b:q.s};
+}
+const PAIR_N=['끌림','편안함','도움'];
+const PAIR_HEAD=['달라서 배우는 사이','알아 갈수록 재밌는 사이','같이 있으면 기분 좋은 사이','보름달처럼 꽉 찬 사이'];
+const PAIR_SAY=['생각하는 방식이 많이 달라요. 다르다는 걸 알고 시작하면 서로에게 배울 점이 많아요.','처음엔 조금 낯설어도, 서로의 속도를 알면 점점 편해져요.','특별히 애쓰지 않아도 잘 맞는 편이에요. 작은 배려만 더하면 오래가요.','만나면 힘이 나는 사이예요. 좋은 만큼 고맙다는 말을 아끼지 마세요.'];
+const PULL_T={hap:'처음부터 눈길이 가는 사이예요. 자연스럽게 서로를 찾게 돼요.',chung:'성격이 정반대라 자극이 돼요. 부딪힐 땐 잠깐 쉬었다 말하세요.',same:'닮은 점이 많아 금방 친해져요. 고집도 닮아서 양보가 필요해요.',give:'내가 더 챙겨 주는 쪽이에요. 가끔은 받기도 하세요.',take:'내가 더 챙김을 받는 쪽이에요. 고마움을 꼭 말로 표현하세요.',geuk:'한쪽이 끌고 가기 쉬워요. 정할 일은 꼭 같이 정하세요.'};
+const EASE_T={hap:'말하지 않아도 통하는 게 많아요. 같이 지내기 편해요.',sam:'같이 무언가를 할 때 손발이 잘 맞아요. 함께할 일을 만들어 보세요.',same:'생활하는 방식이 비슷해서 편해요.',none:'큰 부딪힘 없이 무난해요. 같이 보내는 시간이 쌓일수록 좋아져요.',hyung:'가까워지면 잔소리가 늘기 쉬워요. 부탁하듯 말해 보세요.',won:'괜히 서운할 때가 있어요. 짐작하지 말고 바로 물어보세요.',chung:'생활 속도가 달라요. 각자 쉬는 시간을 지켜 주면 훨씬 편해져요.'};
+const HELP_T={both:'서로에게 꼭 필요한 기운을 갖고 있어요. 어려울 때 큰 힘이 돼요.',i:'내가 상대에게 힘이 되는 기운이에요. 곁에 있는 것만으로 도움이 돼요.',u:'상대가 나에게 힘이 되는 기운이에요. 고민이 있으면 먼저 털어놓아 보세요.',none:'각자 알아서 잘하는 사이예요. 도움이 필요하면 먼저 말하세요.'};
+const PAIR_ART=l=>{const d=[88,78,68,60][l];return `${moonIn(170-d,108,68,1)}<g transform="translate(340 0) scale(-1 1)">${moonIn(170-d,108,68,1)}</g>`;}; // 토끼 둘이 마주 봐요. 잘 맞을수록 달이 가까워져요
+const mateName=()=>MATE.n?nim(MATE.n):'친구', pairTitle=()=>`${wa(CUR.C.inp.nick?rawHon():'나')} ${mateName()}`;
+function renderPair(){
+  const el=$('t-pair'), ask=`<button class="btn${MATE?' sub':''}" type="button" data-p="link">${MATE?'다른 사람과도 보기: 내 링크 보내기':'궁합 링크 보내기'}</button><button class="btn sub" type="button" data-p="self">상대 생일을 직접 넣기</button><p class="note" style="margin:14px 0 30px;text-align:center;text-wrap:balance">링크에 생일은 들어가지 않아요. 별명과 사주 글자만 담겨요.</p>`;
+  if(!MATE){el.innerHTML=`<div class="hero">${frame(PAIR_ART(1))}<strong>우리 잘 맞을까?</strong><p class="lead" style="margin-top:12px">링크를 보내면, 받은 사람이 생일만 넣고 바로 둘의 궁합을 봐요. 친구, 연인, 동료 모두 좋아요.</p></div>${ask}`;return;}
+  const R=pairOf(profile(CUR.C,CUR.A),MATE),l=level(R.total),T=[PULL_T[R.k[0]],EASE_T[R.k[1]],HELP_T[R.k[2]]];CUR.pair={R,l};
+  el.innerHTML=`<div class="hero"><p class="t">${esc(pairTitle())}</p>${frame(PAIR_ART(l))}<strong>${PAIR_HEAD[l]}</strong><p class="score"><b>${R.total}점</b></p><p class="lead">${PAIR_SAY[l]}</p></div>
+  <section><h2>둘은 이런 사람이에요</h2><div class="two duo"><div><small>${esc(CUR.C.inp.nick?rawHon():'나')}</small><b>${DM_TEXT[R.a][0]}</b></div><div><small>${esc(mateName())}</small><b>${DM_TEXT[R.b][0]}</b></div></div></section>
+  <section><h2>어떤 점이 잘 맞을까?</h2>${PAIR_N.map((n,i)=>{const v=level(R.sc[i]);return `<div class="pr"><div class="ar${v?'':' low'}"><span>${n}</span><div class="meter"><i style="width:${(v+1)*25}%"></i></div><em>${LV_WORD[v]}</em></div><p>${T[i]}</p></div>`;}).join('')}</section>
+  <section>${ask}</section>`;
+}
+async function sendLink(){
+  const t=`${CUR.C.inp.nick?rawHon()+'이':'친구가'} 궁합을 물어봐요. 생일만 넣으면 바로 나와요.`,url=mateUrl();
+  if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({text:t,url});return;}catch(e){if(e.name==='AbortError')return;}}
+  putText(t+'\n'+url,'링크를 복사했어요. 상대에게 붙여 넣어 보내세요!');
+}
+function homeText(){
+  const g=!OTHER&&MATE&&!CUR,p=PAIRING;
+  $('homeT').textContent=p?'누구와 궁합을 볼까?':g?`${MATE.n?nim(MATE.n)+'이':'친구가'} 궁합을 물어봐요`:'오늘 내 운세 어때?';
+  $('homeS').textContent=p?'상대의 생일을 넣어 주세요':g?'내 생일만 넣으면 바로 나와요':'달이 찰수록 운이 좋은 날이에요';
+  $('go').textContent=p||g?'궁합 보기':'내 운세 보기';
+}
+
 /* ───────── 나누기 ───────── */
 const pageUrl=()=>/^https?:/.test(location.href)?'\n'+location.href.split('#')[0]:'';
 function card(){
   const nk=CUR.C.inp.nick, own=nk?nk+'의 ':'나의 ';
-  if(TAB==='year'){const R=CUR.year;return {top:own+'2027년 운세',bg:'#4a1212',art:YEAR_ART(level(R.total)),big:CUR.yearCopy.head,R,foot:'기대되는 달: '+CUR.bestM.map(x=>x.m+'월').join(', ')};}
-  if(TAB==='me'){const s=DM_TEXT[CUR.A.dm];return {top:(nk?rawHon()+'은':'나는')+' 타고나길',bg:'#141011',art:motif(DM_PIC[CUR.A.dm]),big:s[0]+' 같은 사람',foot:s[1].split('. ')[0].replace(/\.$/,'')+'.'};}
-  const q=CUR.day;return {top:own+`${q.M}월 ${q.D}일 운세`,bg:'#141011',art:`<g transform="rotate(18 170 108)">${moonIn(170,108,104,FULL[level(q.R.total)])}</g>`,big:q.T.head,R:q.R,foot:'하면 좋아요: '+q.T.todo};
+  if(TAB==='year'){const R=CUR.year;return {top:own+'2027년 운세',bg:'#141011',art:YEAR_ART(level(R.total)),big:CUR.yearCopy.head,R,foot:'기대되는 달: '+CUR.bestM.map(x=>x.m+'월').join(', ')};}
+  if(TAB==='me'){const s=DM_TEXT[CUR.A.dm];return {top:(nk?rawHon()+'은':'나는')+' 타고나길',bg:'#141011',art:ME_ART(CUR.A.dm),big:s[0]+' 같은 사람',foot:s[1].split('. ')[0].replace(/\.$/,'')+'.'};}
+  if(TAB==='pair'){const {R,l}=CUR.pair;return {top:pairTitle()+' 궁합',bg:'#141011',art:PAIR_ART(l),big:PAIR_HEAD[l],R,rows:PAIR_N.map((n,i)=>[n,level(R.sc[i])]),foot:DM_TEXT[R.a][0]+' 같은 사람, '+DM_TEXT[R.b][0]+' 같은 사람'};}
+  const q=CUR.day;return {top:own+`${q.M}월 ${q.D}일 운세`,bg:'#141011',art:moonIn(170,108,82,FULL[level(q.R.total)]),big:q.T.head,R:q.R,foot:'하면 좋아요: '+q.T.todo};
 }
+const rowsOf=c=>c.rows||AREAS.map(a=>[AREA_N[a],level(c.R.sc[a])]);
 function shareText(){
   const c=card();
-  return `[${c.top}]\n${c.big}${c.R?` (${c.R.total}점)\n`+AREAS.map(a=>AREA_N[a]+' '+LV_WORD[level(c.R.sc[a])]).join(' / '):''}\n${c.foot}${pageUrl()}`;
+  return `[${c.top}]\n${c.big}${c.R?` (${c.R.total}점)\n`+rowsOf(c).map(([n,l])=>n+' '+LV_WORD[l]).join(' / '):''}\n${c.foot}${TAB==='pair'?'\n나와도 궁합 보기\n'+mateUrl():pageUrl()}`;
 }
 function copyText(){
-  const t=shareText();
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요. 단톡방에 붙여 넣으세요!')).catch(()=>{prompt('아래 글을 복사하세요',t);});
+  putText(shareText(),'복사했어요. 단톡방에 붙여 넣으세요!');
+}
+function putText(t,ok){
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok)).catch(()=>{prompt('아래 글을 복사하세요',t);});
 }
 async function drawCard(){
   const c=card(), cv=$('cv'), x=cv.getContext('2d'), S='"Gowun Batang","Nanum Myeongjo",Batang,serif', F='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -816,7 +916,7 @@ async function drawCard(){
   const big=c.R?.9:1.2;try{await im.decode();x.drawImage(im,540-340*big,160,680*big,432*big);}catch(e){}
   if(c.R){
     fit(c.big,640,74,700,ink,S);fit(c.R.total+'점',704,42,700,sub,S);
-    AREAS.forEach((a,i)=>{const X=126+i*212,l=level(c.R.sc[a]);x.fillStyle=ink;x.font=`500 40px ${F}`;x.fillText(AREA_N[a]+' '+LV_WORD[l],X+96,790);x.fillStyle='#f1ebe22b';x.fillRect(X,812,192,6);x.fillStyle=l?'#e3ece7':'#e79a86';x.fillRect(X,812,48*(l+1),6);});
+    const rs=rowsOf(c),st=828/rs.length;rs.forEach(([n,l],i)=>{const X=126+i*st+(st-192)/2;x.fillStyle=ink;x.font=`500 40px ${F}`;x.fillText(n+' '+LV_WORD[l],X+96,790);x.fillStyle='#f1ebe22b';x.fillRect(X,812,192,6);x.fillStyle=l?'#f8e6c2':'#e79a86';x.fillRect(X,812,48*(l+1),6);});
     fit(c.foot,886,40,400,ink);
   }else{fit(c.big,780,78,700,ink,S);fit(c.foot,856,40,400,sub);}
   x.fillStyle='#f1ebe240';x.fillRect(126,926,828,2);
