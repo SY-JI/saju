@@ -101,7 +101,10 @@ option{background:#1f191a;color:#f1ebe2}
 .tteok b{display:block;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5;margin:4px 0;text-wrap:balance}
 
 /* 한 달 달력 */
-.calw{margin-top:18px}.calh{margin-bottom:4px;text-align:center}.calb{text-align:center;margin-bottom:12px}
+.goals{grid-template-columns:repeat(4,1fr);margin:12px 0 0}.calh{margin:22px 0 4px;text-align:center}.calh select{width:100%;min-height:44px;background:none;border:0;color:inherit;font-family:var(--serif);font-weight:700;font-size:19px;text-align:center;text-align-last:center}.calh option{background:#1b1516;color:#f1ebe2}
+#cal .chk{justify-content:center;margin:6px 0 0}.pkh{font-family:var(--serif);font-size:20px;text-align:center;margin:18px 0 6px}#cal .link{display:block;margin:10px auto 18px}
+.pk button{display:grid;grid-template-columns:32px 1fr 18px;gap:14px;align-items:center;width:100%;min-height:68px;text-align:left;border-bottom:1px solid var(--line)}.pk svg{width:32px;height:32px}.pk svg:last-child{width:18px;height:18px;color:var(--sub)}.pk b{display:block}.pk small{display:block;font-size:15px;color:#f3dfb8}
+.cal .son{position:relative}.cal .son::after{content:"";position:absolute;right:16%;top:6px;width:6px;height:6px;border-radius:50%;background:#e79a86}.son1{margin-top:12px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 -8px;text-align:center;font-size:15px}
 .cal>span{color:var(--sub);padding:4px 0}
 .cal button{min-height:58px;padding:6px 0 4px;border-radius:2px;line-height:1.4}.cal svg{width:24px;height:24px;margin:0 auto 3px}
@@ -136,7 +139,7 @@ section{transition:opacity .6s,transform .6s}section.wait{opacity:0;transform:tr
 .meter i{transform-origin:0;transition:transform .9s .25s cubic-bezier(.2,.8,.2,1)}.wait .meter i{transform:scaleX(0)}
 .pop1{animation:up .5s both}.pop1 svg{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(-30deg) scale(.4)}}
-details[open] .cal button{animation:pip .35s calc(var(--k)*14ms) both}
+.cal button{animation:pip .35s calc(var(--k)*14ms) both}
 @keyframes pip{from{opacity:0;transform:scale(.6)}}
 .mtext b,.mtext{animation:none}
 .sheep{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite alternate}
@@ -755,17 +758,56 @@ function tapMoon(){
   buzz([20,40,30]);drawTteok(true);$('tt').scrollIntoView({block:'nearest',behavior:CALM?'auto':'smooth'});
 }
 
-/* ───────── 한 달 달력 ───────── */
-function drawCal(ym){
-  const [Y,M]=ym.split('-').map(Number), first=Date.UTC(Y,M-1,1), n=new Date(Date.UTC(Y,M,0)).getUTCDate(), today=todayKR();
-  const near=k=>new Date(Date.UTC(Y,M-1+k,1)).toISOString().slice(0,7), now=today.slice(0,7);
-  const ds=[...Array(n).keys()].map(i=>{const ms=first+i*DAY,s=new Date(ms).toISOString().slice(0,10),v=dayScore(ms).total;return {d:i+1,s,v,l:level(v),past:s<today};}).filter(x=>ym>now||Date.parse(x.s)+(6-new Date(x.s).getUTCDay())*DAY>=Date.parse(today));
-  const best=ds.filter(x=>!x.past).sort((a,b)=>b.v-a.v||a.d-b.d).slice(0,3), top=best.filter(x=>x.l>=2).sort((a,b)=>a.d-b.d);
-  $('cal').innerHTML=`<div class="dn calh">${ym>now?`<button type="button" class="turn" data-cal="${near(-1)}">${ARW(-1)}이전 달</button>`:'<span></span>'}<div class="dt">${Y}년 ${M}월</div>${ym<(+now.slice(0,4)+2)+now.slice(4)?`<button type="button" class="turn" data-cal="${near(1)}">${ARW(1)}다음 달</button>`:'<span></span>'}</div>
-  <p class="calb">${top.length?`좋은 날은 <b>${top.map(x=>x.d+'일').join(', ')}</b>`:'눈에 띄게 좋은 날은 없어요. 무난하게 보내세요.'}</p>
-  <div class="cal">${[...WD].map(w=>`<span>${w}</span>`).join('')}${'<i></i>'.repeat(new Date(ds[0].s).getUTCDay())}${ds.map((x,i)=>`<button type="button" data-d="${x.s}" style="--k:${i}" class="${x.past?'past':''}${top.includes(x)?' best':''}${x.s===today?' now':''}" aria-label="${M}월 ${x.d}일 ${LV_WORD[x.l]}">${sky(x.l)}${x.d}</button>`).join('')}</div>`;
+/* ───────── 날짜 고르기 ───────── */
+// w: 볼 운, son: 손 없는 날 점수, off: 열두 날(건제만평정집파위성수개폐) 점수, hard: 띠와 부딪히는 날과 깨지는 날은 아예 뺌, wk: 처음부터 주말만
+const GOALS={
+  all:{n:'그냥',t:'운 좋은 날',kid:1},
+  move:{n:'이사',t:'이사하기 좋은 날',w:{money:.4,health:.4,work:.2},son:16,off:{8:8,10:8,6:-12,11:-6},hard:1},
+  wed:{n:'결혼',t:'결혼하기 좋은 날',w:{love:.7,health:.3},son:7,off:{8:10,10:6,4:6,6:-12,11:-6},hard:1,wk:1},
+  open:{n:'개업',t:'개업하기 좋은 날',w:{money:.5,work:.5},son:5,off:{10:10,8:7,2:7,6:-12,11:-10},tg:{1:5,2:7},hard:1},
+  deal:{n:'계약',t:'계약하기 좋은 날',w:{money:.5,work:.5},off:{4:10,8:8,6:-12},tg:{4:10},hard:1},
+  test:{n:'면접',t:'면접 보기 좋은 날',w:{work:.8,health:.2},off:{4:4,8:5,6:-6},tg:{3:10,4:6},kid:1},
+  date:{n:'소개팅',t:'소개팅하기 좋은 날',w:{love:1},off:{10:6,6:-6},tg:{1:7}},
+  trip:{n:'여행',t:'여행 떠나기 좋은 날',w:{health:.8,love:.2},off:{10:8,0:-4,6:-6},tg:{1:8},kid:1}
+};
+const OFF_T={2:'가득 차는 날',4:'약속이 굳는 날',8:'일이 이뤄지는 날',10:'시작하기 좋은 날'}, TG_T={1:'솜씨가 빛나는 날',2:'돈이 들어오는 날',3:'인정받는 날',4:'문서 운이 있는 날'};
+let GOAL='',WKND=false;
+const isKid=()=>+todayKR().slice(0,4)-CUR.C.inp.y+1<KID;
+const goalT=g=>g==='test'&&isKid()?'시험 보기 좋은 날':GOALS[g].t;
+function pickScore(ms,g){
+  const G=GOALS[g],R=dayScore(ms);if(!G.w)return {v:R.total,no:false,son:false,why:AREAS.filter(a=>level(R.sc[a])===3).slice(0,2).map(a=>AREA_N[a]+' 운 최고')};
+  const t=new Date(ms),p=dayPillarOf(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()),mb=mod(2+Math.floor(mod(sunLon(ms+3*3600000)-315,360)/30),12),o=mod(p.b-mb,12);
+  const L=lunarOf(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()),son=!!G.son&&!!L&&(L.d%10===9||L.d%10===0),has=k=>R.notes.some(n=>n.k===k),clash=has('띠와 충')||has('일지 충');
+  const tg=(G.tg||{})[R.gS]||0,base=Object.entries(G.w).reduce((s,[a,x])=>s+R.sc[a]*x,0);
+  let v=62+(base-62)*.6+(son?G.son:0)+tg+(G.off[o]||0)-(clash?8:0)-(g==='deal'&&has('형')?6:0);
+  v=Math.round(Math.max(30,Math.min(97,v)));
+  const why=[];if(son)why.push('손 없는 날');if(G.off[o]>0)why.push(OFF_T[o]);if(tg)why.push(g==='date'||g==='trip'?'즐길 일이 많은 날':TG_T[R.gS]);
+  const a=Object.keys(G.w).sort((x,y)=>R.sc[y]-R.sc[x])[0];if(level(R.sc[a])>=2)why.push(AREA_N[a]+' 운 '+LV_WORD[level(R.sc[a])]);
+  if(has('일지 합'))why.push('나와 잘 맞는 날');
+  return {v,no:!!G.hard&&(clash||o===6),son,why:why.slice(0,2)};
 }
-
+function pickDays(ym,g,wk){
+  const [Y,M]=ym.split('-').map(Number),first=Date.UTC(Y,M-1,1),n=new Date(Date.UTC(Y,M,0)).getUTCDate(),today=todayKR();
+  const ds=[...Array(n).keys()].map(i=>{const ms=first+i*DAY,s=new Date(ms).toISOString().slice(0,10),P=pickScore(ms,g),w=new Date(ms).getUTCDay();return {d:i+1,s,w,...P,l:P.no?0:level(P.v),past:s<today,out:wk&&w>0&&w<6};});
+  const ok=ds.filter(x=>!x.past&&!x.out&&!x.no&&x.l>0).sort((a,b)=>b.v-a.v||a.d-b.d),good=ok.filter(x=>x.l>=2);
+  return {Y,M,ds,good:good.length>0,top:(good.length?good.slice(0,3):ok.slice(0,2)).sort((a,b)=>a.d-b.d)};
+}
+function setGoal(g){GOAL=g;WKND=!!GOALS[g].wk;buzz(8);drawCal(CUR.calM);}
+function drawCal(ym){
+  CUR.calM=ym;$('t-day').querySelectorAll('[data-g]').forEach(b=>{const on=b.dataset.g===GOAL;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(!GOAL||(isKid()&&!GOALS[GOAL].kid)){$('cal').innerHTML='';return;}
+  const today=todayKR(),now=today.slice(0,7),[ny,nm]=now.split('-').map(Number),ymOf=k=>new Date(Date.UTC(ny,nm-1+k,1)).toISOString().slice(0,7),all=[...Array(25).keys()].map(ymOf),k=all.indexOf(ym);
+  if(k<0)return drawCal(ym<now?now:all[24]);
+  const P=pickDays(ym,GOAL,WKND),{Y,M,top}=P,ds=P.ds.filter(x=>k>0||Date.parse(x.s)+(6-x.w)*DAY>=Date.parse(today)),dot=ds.some(x=>x.son);
+  CUR.pick={Y,M,top,t:goalT(GOAL)};
+  $('cal').innerHTML=`<div class="dn calh">${k>0?`<button type="button" class="turn" data-cal="${all[k-1]}">${ARW(-1)}이전 달</button>`:'<span></span>'}<select id="calSel" aria-label="달 고르기">${all.map(x=>`<option value="${x}"${x===ym?' selected':''}>${x.slice(0,4)}년 ${+x.slice(5)}월</option>`).join('')}</select>${k<24?`<button type="button" class="turn" data-cal="${all[k+1]}">${ARW(1)}다음 달</button>`:'<span></span>'}</div>
+  <label class="chk"><input type="checkbox" id="calWk"${WKND?' checked':''}>주말만 보기</label>
+  <h3 class="pkh">${top.length?(P.good?goalT(GOAL):'딱 좋은 날은 없고, 그나마 나은 날'):'이 달에는 고를 만한 날이 없어요'}</h3>
+  ${top.length?`<div class="pk">${top.map(x=>`<button type="button" data-d="${x.s}">${sky(x.l)}<span><b>${M}월 ${x.d}일 ${WD[x.w]}요일</b><small>${x.why.join(' · ')||'큰 탈 없이 무난한 날'}</small></span>${ARW(1)}</button>`).join('')}</div><button type="button" class="link" data-pkcopy>날짜 복사하기</button>`:`<p class="note" style="text-align:center">${WKND?'주말만 보기를 끄거나 ':''}다른 달을 골라 보세요.</p>`}
+  <div class="cal">${[...WD].map(w=>`<span>${w}</span>`).join('')}${'<i></i>'.repeat(ds[0].w)}${ds.map((x,i)=>`<button type="button" data-d="${x.s}" style="--k:${i}" class="${x.past||x.out?'past':''}${top.includes(x)?' best':''}${x.s===today?' now':''}${x.son?' son':''}" aria-label="${M}월 ${x.d}일 ${LV_WORD[x.l]}${x.son?', 손 없는 날':''}">${sky(x.l)}${x.d}</button>`).join('')}</div>
+  ${dot?'<p class="note son1">점이 찍힌 날은 손 없는 날이에요.</p>':''}${GOAL==='wed'?'<p class="note">둘이 같이 정하는 날이니 상대 생일로도 한 번 더 보세요.</p>':''}`;
+}
+function copyPick(){const p=CUR.pick;putText(`[${p.t}]\n`+p.top.map(x=>`${p.Y}년 ${p.M}월 ${x.d}일 ${WD[x.w]}요일${x.why.length?' ('+x.why.join(', ')+')':''}`).join('\n')+pageUrl(),'날짜를 복사했어요');}
 function showTab(t){  TAB=t;document.documentElement.dataset.t=t;
   [...$('tabs').children].forEach(x=>{x.classList.toggle('on',x.dataset.t===t);x.setAttribute('aria-current',x.dataset.t===t);});
   for(const k of ['day','year','me','ask','pair'])$('t-'+k).classList.toggle('hidden',k!==t);
@@ -806,13 +848,13 @@ function initForm(){
   $('mine').onclick=()=>{if(!loadMe())toast('저장된 내 생일이 없어요');};
   $('whose').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='me')loadMe();else{fillMe();openForm('고치지 않고 돌아가기',()=>history.back());}};
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const go=b.dataset.t!==TAB;if(b.dataset.t==='day'&&CUR.day.ds!==todayKR())renderDay(todayKR());if(CUR.seenY!==todayKR().slice(0,4)){renderMe();CUR.ans=null;renderAsk();}showTab(b.dataset.t);window.scrollTo(0,0);if(go)enter(b.dataset.t);}};
-  $('t-day').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)return goDay(b.dataset.d);const c=e.target.closest('[data-cal]');if(c)return drawCal(c.dataset.cal);if(e.target.closest('.moon,[data-tap]'))tapMoon();});
+  $('t-day').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)return goDay(b.dataset.d);const c=e.target.closest('[data-cal]');if(c)return drawCal(c.dataset.cal);const g=e.target.closest('[data-g]');if(g)return setGoal(g.dataset.g);if(e.target.closest('[data-pkcopy]'))return copyPick();if(e.target.closest('.moon,[data-tap]'))tapMoon();});
   // 달을 옆으로 밀면 전날, 다음 날
   let sx=null,sy=0;
   $('t-day').addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&t.clientX>28&&t.clientX<innerWidth-28&&e.target.closest('.hero')?t.clientX:null;sy=t.clientY;},{passive:true});
   $('t-day').addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx;sx=null;if(Math.abs(dx)>56&&Math.abs(t.clientY-sy)<44)goDay(new Date(Date.parse(CUR.day.ds)+(dx<0?1:-1)*DAY).toISOString().slice(0,10));},{passive:true});
   $('t-year').addEventListener('click',e=>{const s=e.target.closest('.sheep');if(s){s.classList.remove('hop');void s.getBoundingClientRect();s.classList.add('hop');buzz(12);}});
-  $('t-day').addEventListener('change',e=>{if(e.target.id==='pickDate'&&e.target.value&&!pdKey)goDay(e.target.value);});
+  $('t-day').addEventListener('change',e=>{if(e.target.id==='calSel')return drawCal(e.target.value);if(e.target.id==='calWk'){WKND=e.target.checked;return drawCal(CUR.calM);}if(e.target.id==='pickDate'&&e.target.value&&!pdKey)goDay(e.target.value);});
   // 키보드로 날짜를 칠 때는 다 치고 나서(엔터, 칸 벗어나기) 넘어가요
   let pdKey=false;
   $('t-day').addEventListener('keydown',e=>{if(e.target.id!=='pickDate')return;if(e.key==='Enter'){pdKey=false;if(e.target.value)goDay(e.target.value);}else if(e.key!=='Tab')pdKey=true;});
@@ -914,8 +956,9 @@ function renderDay(ds){
     <section><h2>${isT?'오늘의':'이날의'} 행운</h2>
       <div class="luck"><div><span>색</span><b><i class="sw" style="background:${LUCKY[e][1]}"></i>${LUCKY[e][0]}</b></div><div><span>숫자</span><b class="n">${num}</b></div><div><span>좋은 시간</span><b>${clock(best.b*120-30)}<br>~ ${clock(best.b*120+90)}</b></div></div></section>
     <section><h2>${isT?'앞으로 일주일':'앞뒤 며칠'}</h2><div class="week">${week}</div>
-      <details class="calw"><summary>한 달 달력에서 좋은 날 찾기</summary><div class="in" id="cal"></div></details>
-      <label class="q" for="pickDate">다른 날 골라 보기 <small>면접, 약속, 이사</small></label><input type="date" id="pickDate" value="${ds}">${L?`<p class="note" style="margin-top:10px">이날은 음력 ${L.leap?'윤':''}${L.m}월 ${L.d}일이에요.</p>`:''}</section>`;
+      <label class="q" for="pickDate">다른 날 보기</label><input type="date" id="pickDate" value="${ds}">${L?`<p class="note" style="margin-top:10px">이날은 음력 ${L.leap?'윤':''}${L.m}월 ${L.d}일이에요.</p>`:''}</section>
+    <section><h2 style="margin-bottom:4px">좋은 날 고르기</h2><p class="note">뭐 하는 날인지 고르면 날짜를 찾아 줘요.</p>
+      <div class="seg goals" role="group" aria-label="무슨 날">${Object.entries(GOALS).filter(([,g])=>!isKid()||g.kid).map(([k,g])=>`<button type="button" data-g="${k}">${k==='test'&&isKid()?'시험':g.n}</button>`).join('')}</div><div id="cal" aria-live="polite"></div></section>`;
   drawCal(new Date(Math.max(Date.parse(todayKR())+6*DAY,base)).toISOString().slice(0,7));drawTteok();
 }
 
@@ -1071,7 +1114,7 @@ function sajuOf(C,A){
 const ASK=[
   {id:'house',n:'집 사도 돼?',re:/집|아파트|청약|분양|부동산|상가|땅|재건축|재개발/,w:{money:.8,health:.2},good:[2,4],bad:[0],a:['조금 더 기다려요','급하지 않으면 천천히 골라요','사기 괜찮은 때예요','계약 운이 활짝 열렸어요'],tip:'마음에 드는 곳이 있어도 이자를 매달 낼 수 있는지 먼저 계산해 보세요.',m:1},
   {id:'sell',why:{1:'흥정이 잘되는 운이에요'},n:'집 팔아도 돼?',re:/(집|아파트|땅|상가|부동산|건물).*(팔|매도|내놓)/,w:{money:1},good:[2,1],bad:[0],a:['지금 팔면 아쉬움이 남아요','서둘러 팔 때는 아니에요','팔기 괜찮은 때예요','제값 받기 좋은 때예요'],tip:'받고 싶은 값과 꼭 받아야 하는 값을 따로 적어 두세요.',m:1},
-  {id:'move',n:'이사해도 돼?',re:/이사|전세|월세|자취|독립/,w:{health:.5,money:.3,work:.2},good:[4],bad:[],rel:{'띠와 충':[7,'자리를 옮길 일이 생기는 운이에요'],'일지 충':[4,'사는 곳을 바꾸고 싶어지는 운이에요']},star:{'역마':'옮겨 다니면 풀리는 역마 별을 타고났어요'},a:['지금 사는 곳이 더 편해요','꼭 가야 하면 가도 돼요','이사하기 좋은 때예요','옮기면 더 잘 풀려요'],tip:'날짜는 오늘 탭의 한 달 달력에서 고르면 돼요.'},
+  {id:'move',n:'이사해도 돼?',re:/이사|전세|월세|자취|독립/,w:{health:.5,money:.3,work:.2},good:[4],bad:[],rel:{'띠와 충':[7,'자리를 옮길 일이 생기는 운이에요'],'일지 충':[4,'사는 곳을 바꾸고 싶어지는 운이에요']},star:{'역마':'옮겨 다니면 풀리는 역마 별을 타고났어요'},a:['지금 사는 곳이 더 편해요','꼭 가야 하면 가도 돼요','이사하기 좋은 때예요','옮기면 더 잘 풀려요'],tip:'날짜는 오늘 탭의 '},
   {id:'promo',cut:4,n:'승진할 수 있을까?',re:/승진|진급|연봉/,w:{work:1},good:[3,4],bad:[1],rel:{'월지 합':[4,'회사 사람들과 손발이 잘 맞아요']},a:['이번엔 자리만 지켜도 돼요','반반이에요','기대해도 좋아요','이름이 불릴 때예요'],tip:'한 일을 숫자로 적어 두면 평가 때 바로 쓸 수 있어요.'},
   {id:'hire',cut:4,n:'취업 될까?',re:/취업|취직|면접|입사/,w:{work:1},good:[3,4],bad:[2],a:['조금 늦어질 수 있어요','여러 군데 넣어 봐요','좋은 소식이 올 만해요','붙을 운이 들어왔어요'],tip:'한 곳만 바라보지 말고 세 군데는 같이 넣으세요.'},
   {id:'exam',cut:4,why:{3:'합격처럼 결과가 나오는 운이에요'},n:'시험 붙을까?',re:/시험|합격|수능|자격증|공부|입시|대학|고시/,kid:1,w:{work:.8,health:.2},good:[4,3],bad:[2],star:{'문창귀인':'시험에 강한 문창귀인 별을 타고났어요'},a:['평소보다 더 해야 해요','하는 만큼 나와요','붙을 만해요','실력보다 잘 볼 운이에요'],tip:'새 책을 사지 말고 틀린 문제부터 다시 보세요.'},
@@ -1108,9 +1151,10 @@ const ASK=[
   {id:'mate',n:'나랑 맞는 사람은 어떤 사람?',re:/맞는 ?사람|어떤 ?(사람|남자|여자)|배우자|이상형|짝꿍/,f:()=>({l:3,head:MATE_T[CUR.saju.seat].replace(/ 사람$/,' 사람이요'),rows:[['이유','내 사주에서 짝을 뜻하는 자리에 그런 사람이 있어요'],['내 사랑은',CUR.saju.love[0]+'. '+CUR.saju.love[1]]]})},
   {id:'late',n:'말년 운은 좋아?',re:/말년|노후|늙|나이 ?들/,f:()=>{const L=CUR.life.filter(x=>x.a>=58&&x.a<88),v=Math.round(L.reduce((s,x)=>s+x.l,0)/L.length),b=[...L].sort((p,q)=>q.l-p.l)[0];return {l:v,head:['몸부터 챙기면 편안해져요','큰 걱정 없이 무난해요','갈수록 편해져요','늦복이 있어요'][v],rows:[['제일 좋은 때',`${b.a}~${b.b}세, ${LIFE[b.g]}`],['미리 할 일','오래 볼 친구 한 명과 오래 할 취미 하나를 만들어 두세요.']]};}},
   {id:'care',n:'뭘 조심해야 돼?',re:/조심|주의|삼재|나쁜 ?일/,kid:1,yr:1,f:()=>careA()},
+  {id:'pick',n:'좋은 날 잡아 줘',re:/날짜|날 ?(을 |좀 )?(잡|골)|길일|택일|손 ?없는|좋은 ?날/,kid:1,f:()=>({l:3,head:'날짜는 오늘 탭에서 골라 줘요',rows:[['보는 법','오늘 탭 맨 아래 ‘좋은 날 고르기’에서 이사, 결혼, 면접 같은 걸 누르면 날짜가 나와요.']]})},
   {id:'child',n:'우리 애 공부 잘할까?',re:/우리 ?(애|아이|딸|아들)|애가|자식|아들|딸(?!기)/,f:()=>({l:1,head:'아이 생일로 봐야 나와요',rows:[['보는 법','맨 아래 ‘다른 사람 생일로 보기’에 아이 생일을 넣고, 질문 탭에서 시험을 물어보세요.']]})}
 ];
-const ASK_ORDER=['child','close','getback','lotto','late','wmarry','wbiz','sell','whouse','wmoney','wlove','wlife','fit','mate','care','crush','boss','debt','side','promo','hire','partner','lend','again','marry','love','biz','move','invest','house','exam','job','trip','buy','body','fam','money']; // 글로 물으면 앞에서부터 찾아요
+const ASK_ORDER=['pick','child','close','getback','lotto','late','wmarry','wbiz','sell','whouse','wmoney','wlove','wlife','fit','mate','care','crush','boss','debt','side','promo','hire','partner','lend','again','marry','love','biz','move','invest','house','exam','job','trip','buy','body','fam','money']; // 글로 물으면 앞에서부터 찾아요
 // 예시 질문 (사람들이 실제로 말하는 대로)
 const ASK_EX=[
   ['인생',[['wlife','내 인생 언제 풀려?'],['care','뭘 조심해야 돼?'],['fam','가족이랑 사이 좋아질까?'],['body','건강은 괜찮을까?'],['trip','해외 나가서 살아도 돼?'],['late','말년 운은 좋아?'],['child','우리 애 공부 잘할까?']]],
