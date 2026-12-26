@@ -68,7 +68,7 @@ option{background:#1f191a;color:#f1ebe2}
 
 /* 탭 */
 .tabs{position:sticky;top:0;z-index:9;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);margin:0 -24px;padding:0 24px;border-bottom:1px solid var(--line)}
-.tabs button{min-height:56px;color:var(--sub);position:relative}
+.tabs button{min-height:56px;font-size:16px;color:var(--sub);position:relative}
 .tabs .on{color:var(--ink);font-weight:600}
 .tabs::after{content:"";position:absolute;bottom:-1px;height:2px;--w:calc((100% - 48px)/var(--n,4));width:calc(var(--w)*.56);left:calc(24px + var(--w)*(var(--i,0) + .22));background:var(--pearl);transition:left .35s cubic-bezier(.3,.8,.3,1)}
 
@@ -226,6 +226,9 @@ table+.pos{margin-top:18px}.rd+.rd{margin-top:30px}.rd small{font-size:15px;colo
 .pos .st{font-family:var(--serif);font-weight:700;color:#f8e6c2}.sj3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;text-align:center}.sj3 span{padding:8px 0;font-size:15px;color:var(--sub)}.sj3 .on{box-shadow:inset 0 0 0 1px #f3dfb8;color:#f8e6c2}.near .sj3 b{font-size:18px;margin:0}
 .yr em,.mtext em{display:block;font-style:normal;font-size:14px;line-height:1.4;color:var(--low)}.mtext em{display:inline;font-size:15px}.mtext .note+.note{margin-top:6px}
 .five{grid-template-columns:repeat(5,1fr)}.five button{min-height:76px}.five span{font-size:14px}.yr{margin-top:10px}#ytext{min-height:136px}.yr button{display:flex;flex-direction:column;align-items:center;min-height:92px;font-size:15px}
+.askr{display:grid;grid-template-columns:1fr 92px;gap:14px;align-items:end;margin-top:8px}.askr .btn{margin:0;min-height:50px;font-size:17px}.seg.y3{grid-template-columns:repeat(3,1fr);margin:16px 0 28px}
+.cats{grid-template-columns:repeat(6,1fr);margin:10px 0 0}.exs button{display:grid;grid-template-columns:1fr 18px;gap:12px;align-items:center;width:100%;min-height:54px;text-align:left;border-bottom:1px solid var(--line)}.exs svg{width:18px;height:18px;color:var(--sub)}.exs .on{color:#f8e6c2;font-weight:600}
+.ans{background:var(--bg2);border-radius:2px;padding:24px 20px;margin-bottom:32px;scroll-margin-top:72px}.ans svg{width:56px;height:56px;margin:0 auto 10px}.ans .aq{text-align:center;color:var(--sub)}.ans strong{display:block;text-align:center;font-family:var(--serif);font-size:24px;line-height:1.4;margin:4px 0 16px;text-wrap:balance}.ans ul{list-style:none;margin:0;padding:0}.ans li+li{margin-top:8px}.ans li b{color:#f3dfb8;margin-right:6px}.ans .note{margin-top:14px}
 .hj.me{box-shadow:inset 0 0 0 1px #f3dfb8}
 .acts{border-top:1px solid var(--line);padding-top:24px}
 .acts .btn{margin-top:14px}
@@ -266,6 +269,7 @@ footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
     <button type="button" data-t="day" class="on">오늘</button>
     <button type="button" data-t="year">2027년</button>
     <button type="button" data-t="me">내 사주</button>
+    <button type="button" data-t="ask">질문</button>
     <button type="button" data-t="pair">궁합</button>
   </nav>
   <p id="whose"></p>
@@ -273,6 +277,7 @@ footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
   <div id="t-day"></div>
   <div id="t-year" class="hidden"></div>
   <div id="t-me" class="hidden"></div>
+  <div id="t-ask" class="hidden"></div>
   <div id="t-pair" class="hidden"></div>
   </main>
   <div class="acts">
@@ -764,9 +769,9 @@ function drawCal(ym){
 
 function showTab(t){  TAB=t;document.documentElement.dataset.t=t;
   [...$('tabs').children].forEach(x=>{x.classList.toggle('on',x.dataset.t===t);x.setAttribute('aria-current',x.dataset.t===t);});
-  for(const k of ['day','year','me','pair'])$('t-'+k).classList.toggle('hidden',k!==t);
+  for(const k of ['day','year','me','ask','pair'])$('t-'+k).classList.toggle('hidden',k!==t);
   const vis=[...$('tabs').children].filter(x=>!x.classList.contains('hidden'));$('tabs').style.cssText=`--n:${vis.length};--i:${vis.findIndex(x=>x.dataset.t===t)}`;
-  for(const k of ['saveImg','copyTxt'])$(k).classList.toggle('hidden',t==='pair'&&!MATE);
+  for(const k of ['saveImg','copyTxt'])$(k).classList.toggle('hidden',(t==='pair'&&!MATE)||(t==='ask'&&!CUR.ans));
 }
 function showForm(on){document.documentElement.dataset.t=on?'':TAB;$('home').classList.toggle('hidden',!on);$('result').classList.toggle('hidden',on);window.scrollTo(0,0);}
 const digits=()=>$('birth').value.replace(/\D/g,'').slice(0,8);
@@ -801,7 +806,7 @@ function initForm(){
   $('t-pair').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='link')sendLink();else{$('again').click();PAIRING=true;homeText();}};
   $('mine').onclick=()=>{if(!loadMe())toast('저장된 내 생일이 없어요');};
   $('whose').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='me')loadMe();else{fillMe();openForm('고치지 않고 돌아가기',()=>history.back());}};
-  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const go=b.dataset.t!==TAB;if(b.dataset.t==='day'&&CUR.day.ds!==todayKR())renderDay(todayKR());if(CUR.seenY!==todayKR().slice(0,4))renderMe();showTab(b.dataset.t);window.scrollTo(0,0);if(go)enter(b.dataset.t);}};
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const go=b.dataset.t!==TAB;if(b.dataset.t==='day'&&CUR.day.ds!==todayKR())renderDay(todayKR());if(CUR.seenY!==todayKR().slice(0,4)){renderMe();CUR.ans=null;renderAsk();}showTab(b.dataset.t);window.scrollTo(0,0);if(go)enter(b.dataset.t);}};
   $('t-day').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)return goDay(b.dataset.d);const c=e.target.closest('[data-cal]');if(c)return drawCal(c.dataset.cal);if(e.target.closest('.moon,[data-tap]'))tapMoon();});
   // 달을 옆으로 밀면 전날, 다음 날
   let sx=null,sy=0;
@@ -815,6 +820,8 @@ function initForm(){
   $('t-day').addEventListener('focusout',e=>{if(e.target.id==='pickDate'&&pdKey){pdKey=false;if(e.target.value&&e.target.value!==CUR.day.ds)goDay(e.target.value);}});
   $('t-year').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)showMonth(+b.dataset.m);});
   $('t-me').addEventListener('click',e=>{const l=e.target.closest('[data-l]'),y=e.target.closest('[data-y]');if(l)showLife(+l.dataset.l);else if(y)showLifeYear(+y.dataset.y);});
+  $('t-ask').addEventListener('click',e=>{const b=e.target.closest('[data-q],[data-yy],[data-cat],#askGo');if(!b)return;if(b.dataset.cat)askCat(+b.dataset.cat);else if(b.dataset.q)ask(b.dataset.q,b.textContent.slice(1,-1));else if(b.dataset.yy){CUR.askY=+b.dataset.yy;askYear();const a=CUR.ans,k=a&&ASK.find(x=>x.id===a.id);if(k&&(!k.f||k.yr))ask(a.id,/올해|내년|내후년|20\d\d/.test(a.raw)?k.n:a.raw);}else askText();});
+  $('t-ask').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='askIn'&&!e.isComposing)askText();});
   $('saveImg').onclick=shareImage;$('copyTxt').onclick=copyText;
   if(PROJECT_POST_URL){$('voteBtn').href=PROJECT_POST_URL;$('voteBtn').classList.remove('hidden');}
   addEventListener('hashchange',()=>{if(readMate())location.reload();});
@@ -861,7 +868,7 @@ function run(auto){
   if(!OTHER&&MATE&&JSON.stringify(MATE)===JSON.stringify(profile(C,analyze(C))))MATE=null; // 내가 만든 링크를 내가 연 경우
   const first=!CUR&&MATE;
   CUR={C,A:analyze(C)};
-  renderDay(todayKR());renderYear();renderMe();renderPair();
+  renderDay(todayKR());renderYear();renderMe();renderAsk();renderPair();
   $('whose').innerHTML=`<b>${inp.nick?hon()+' · ':''}${b.slice(0,4)}년 ${+b.slice(4,6)}월 ${+b.slice(6)}일</b>${lunarIn?' (음력)':''} <button type="button" class="link" data-a="${OTHER?'me':'edit'}">${OTHER?'내 결과로':'고치기'}</button>`;
   $('again').textContent=OTHER?'또 다른 사람 생일로 보기':'다른 사람 생일로 보기';$('mine').classList.toggle('hidden',!OTHER);document.querySelector('[data-t=pair]').classList.toggle('hidden',OTHER);
   taps=0;drawTteok();showTab(first?'pair':'day');showForm(false);enter(TAB);history[auto===true&&(history.state||{}).v==='f'&&history.length<2?'replaceState':'pushState']({v:'r'},'');
@@ -1061,6 +1068,149 @@ function sajuOf(C,A){
   return {n,top,seat,money:moneyOf(n[2],n[1],A.state),work:WORK_T[top],love:LOVE_T[star>2?2:star?1:0],body:BODY_T[[0,1,2,3,4].filter(i=>A.cnt[i]===Math.max(...A.cnt)).sort((p,q)=>w[mod(q-A.del,5)]-w[mod(p-A.del,5)])[0]],care:A.state==='strong'&&top===4?CARE_S:CARE_T[top]};
 }
 
+/* ───────── 질문하면 답해 주기 ───────── */
+// w: 볼 운의 비중, good/bad: 그해 들어오는 기운 묶음(0 나, 1 재주, 2 돈, 3 자리, 4 문서와 도움), rel: 내 글자와의 관계, star: 타고난 별
+const ASK=[
+  {id:'house',n:'집 사도 돼?',re:/집|아파트|청약|분양|부동산|상가|땅|재건축|재개발/,w:{money:.8,health:.2},good:[2,4],bad:[0],a:['조금 더 기다려요','급하지 않으면 천천히 골라요','사기 괜찮은 때예요','계약 운이 활짝 열렸어요'],tip:'마음에 드는 곳이 있어도 이자를 매달 낼 수 있는지 먼저 계산해 보세요.',m:1},
+  {id:'sell',why:{1:'흥정이 잘되는 운이에요'},n:'집 팔아도 돼?',re:/(집|아파트|땅|상가|부동산|건물).*(팔|매도|내놓)/,w:{money:1},good:[2,1],bad:[0],a:['지금 팔면 아쉬움이 남아요','서둘러 팔 때는 아니에요','팔기 괜찮은 때예요','제값 받기 좋은 때예요'],tip:'받고 싶은 값과 꼭 받아야 하는 값을 따로 적어 두세요.',m:1},
+  {id:'move',n:'이사해도 돼?',re:/이사|전세|월세|자취|독립/,w:{health:.5,money:.3,work:.2},good:[4],bad:[],rel:{'띠와 충':[7,'자리를 옮길 일이 생기는 운이에요'],'일지 충':[4,'사는 곳을 바꾸고 싶어지는 운이에요']},star:{'역마':'옮겨 다니면 풀리는 역마 별을 타고났어요'},a:['지금 사는 곳이 더 편해요','꼭 가야 하면 가도 돼요','이사하기 좋은 때예요','옮기면 더 잘 풀려요'],tip:'날짜는 오늘 탭의 한 달 달력에서 고르면 돼요.'},
+  {id:'promo',cut:4,n:'승진할 수 있을까?',re:/승진|진급|연봉/,w:{work:1},good:[3,4],bad:[1],rel:{'월지 합':[4,'회사 사람들과 손발이 잘 맞아요']},a:['이번엔 자리만 지켜도 돼요','반반이에요','기대해도 좋아요','이름이 불릴 때예요'],tip:'한 일을 숫자로 적어 두면 평가 때 바로 쓸 수 있어요.'},
+  {id:'hire',cut:4,n:'취업 될까?',re:/취업|취직|면접|입사/,w:{work:1},good:[3,4],bad:[2],a:['조금 늦어질 수 있어요','여러 군데 넣어 봐요','좋은 소식이 올 만해요','붙을 운이 들어왔어요'],tip:'한 곳만 바라보지 말고 세 군데는 같이 넣으세요.'},
+  {id:'exam',cut:4,why:{3:'합격처럼 결과가 나오는 운이에요'},n:'시험 붙을까?',re:/시험|합격|수능|자격증|공부|입시|대학|고시/,kid:1,w:{work:.8,health:.2},good:[4,3],bad:[2],star:{'문창귀인':'시험에 강한 문창귀인 별을 타고났어요'},a:['평소보다 더 해야 해요','하는 만큼 나와요','붙을 만해요','실력보다 잘 볼 운이에요'],tip:'새 책을 사지 말고 틀린 문제부터 다시 보세요.'},
+  {id:'partner',why:{0:'돈 때문에 사이가 틀어지기 쉬워요'},n:'동업해도 돼?',re:/동업|같이 (사업|장사)|공동 ?(사업|투자)/,w:{money:.6,love:.4},good:[4],bad:[0],rel:{'월지 합':[5,'손발 맞는 사람을 만나는 운이에요'],'원진':[-5,'괜히 서운해지기 쉬운 운이에요'],'일지 충':[-4,'가까운 사람과 부딪히기 쉬워요']},a:['혼자 하는 게 마음 편해요','작게 한 번만 같이 해 봐요','같이 해도 괜찮아요','좋은 짝을 만날 때예요'],tip:'친할수록 돈 나누는 법을 종이에 적고 시작하세요.',m:1},
+  {id:'biz',n:'장사 시작해도 돼?',re:/창업|장사|사업|가게|개업|자영업|매장|프랜차이즈|차려|차릴|차리/,w:{money:.5,work:.5},good:[1,2],bad:[0],a:['준비만 하는 게 나아요','작게 해 보고 정해요','시작하기 괜찮은 때예요','문 열기 좋은 때예요'],tip:'여섯 달 동안 손님이 없어도 버틸 돈이 있는지 먼저 보세요.',m:1},
+  {id:'close',n:'가게 접어도 돼?',re:/(가게|장사|사업|매장|식당|자영업).*(접|정리|그만|닫)|폐업/,inv:1,w:{money:.5,work:.5},good:[1,2],bad:[0],a:['더 해 볼 만해요','한 계절만 더 지켜봐요','줄여도 괜찮은 때예요','정리하면 홀가분해져요'],tip:'남은 계약 기간과 권리금, 직원 퇴직금부터 적어 보세요.',m:1},
+  {id:'job',cut:3,why:{2:'돈을 더 받을 운이에요'},n:'회사 옮겨도 돼?',re:/이직|퇴사|회사|직장|그만두|그만둘|부서/,w:{work:.8,money:.2},good:[3,2],bad:[0],rel:{'월지 충':[4,'일터가 바뀌는 운이에요'],'월지 합':[3,'일터에서 좋은 사람을 만나요']},a:['지금은 버티는 게 나아요','갈 곳부터 정하고 움직여요','옮겨도 괜찮아요','더 좋은 자리로 갈 때예요'],tip:'다음 회사가 정해지기 전에는 사표를 내지 마세요.'},
+  {id:'again',why:{1:'말로 또 상처 주기 쉬워요',4:'서로 이해해 주는 운이에요'},n:'다시 만나도 될까?',re:/재회|헤어진|전 ?남친|전 ?여친|전 ?애인|다시 만/,w:{love:1},good:[4],bad:[1],rel:{'일지 합':[7,'떨어졌던 사람과 다시 이어지기 쉬워요'],'일지 충':[-7,'만나도 같은 일로 다투기 쉬워요'],'원진':[-5,'서운함이 덜 풀렸어요']},a:['그대로 두는 게 나아요','연락은 가볍게만 해요','다시 얘기해 볼 만해요','다시 이어질 운이에요'],tip:'왜 헤어졌는지 한 줄로 적어 보고, 그게 바뀌었는지 보세요.'},
+  {id:'marry',n:'결혼해도 돼?',re:/결혼|상견례|프로포즈|청혼/,w:{love:.8,money:.2},good:['mate'],bad:[],rel:{'일지 합':[7,'짝 자리에 좋은 운이 들어와요'],'일지 충':[-7,'짝 자리가 흔들리는 운이에요']},a:['날짜는 천천히 잡아요','더 얘기해 보고 정해요','결혼하기 좋은 때예요','결혼 운이 활짝 열렸어요'],tip:'돈 관리와 집안일을 어떻게 나눌지 먼저 얘기해 보세요.'},
+  {id:'love',cut:5,why:{1:'내 매력이 잘 드러나는 운이에요'},n:'애인 생길까?',re:/애인|연애|남친|여친|남자 ?친구|여자 ?친구|소개팅|인연|사랑|솔로/,w:{love:1},good:['mate',1],bad:[],rel:{'일지 합':[6,'마음 맞는 사람을 만나기 쉬워요'],'일지 충':[-4,'가까워지다 멀어지기 쉬워요']},star:{'도화':'사람을 끄는 도화 별을 타고났어요'},a:['나를 먼저 챙길 때예요','천천히 다가와요','생길 만해요','곧 나타나요'],tip:'늘 가던 곳 말고 새로운 모임에 한 번 나가 보세요.'},
+  {id:'invest',nowhen:1,n:'주식, 코인 운은?',re:/주식|코인|비트|투자|매수|매도|펀드|선물|롱|숏/,w:{money:1},good:[2],bad:[0,3],a:['돈을 지키는 게 버는 거예요','욕심을 반으로 줄여요','돈 운은 좋아도 정한 만큼만요','돈 운은 좋지만 욕심은 금물이에요'],tip:'운이 좋아도 잃으면 안 되는 돈은 넣지 마세요. 뭘 언제 살지는 운으로 정하지 마세요.',m:1},
+  {id:'lend',n:'돈 빌려줘도 돼?',re:/빌려|보증|꿔 ?(달|줘|줄)/,w:{money:1},good:[],bad:[0,3],cut:12,a:['빌려주지 마세요','돌려받기 어려워요','못 받아도 되는 만큼만요','조금은 괜찮아요'],tip:'빌려준다면 갚을 날짜를 문자로라도 남겨 두세요.',m:1},
+  {id:'money',n:'돈 좀 들어올까?',re:/돈|부자|재물|수입|월급|보너스/,w:{money:1},good:[2,1],bad:[0],a:['나가는 돈부터 막아요','쓰는 만큼 들어와요','들어올 만해요','돈이 붙는 때예요'],tip:'들어온 돈의 10분의 1은 바로 다른 통장으로 옮겨 두세요.'},
+  {id:'trip',why:{1:'새로운 걸 해 보고 싶어지는 운이에요',4:'보고 배우는 게 많은 운이에요'},n:'해외 나가도 돼?',re:/여행|해외|유학|이민|워홀/,kid:1,w:{health:.5,love:.2,work:.3},good:[1,4],bad:[],rel:{'띠와 충':[7,'멀리 움직이는 운이 들어와요']},star:{'역마':'멀리 가면 풀리는 역마 별을 타고났어요'},a:['가까운 곳이 나아요','준비만 잘하면 괜찮아요','나가기 좋은 때예요','멀리 갈수록 좋아요'],tip:'여권 기간과 보험부터 확인하세요.'},
+  {id:'buy',n:'큰돈 써도 돼?',re:/자동차|차 ?(사|바)|새 ?차|차를|큰돈|살까|사도|지를|명품/,w:{money:1},good:[2],bad:[0],a:['지갑을 닫아 두세요','일주일만 더 생각해요','써도 괜찮아요','기분 좋게 써도 돼요'],tip:'할부가 끝날 때까지 매달 얼마가 나가는지 먼저 보세요.',m:1},
+  {id:'body',cut:-5,why:{3:'과로하기 쉬워요',4:'푹 쉬고 회복하는 운이에요'},n:'건강 괜찮을까?',re:/건강|아프|다이어트|살 ?(빠|빼)|운동|몸|피곤/,kid:1,w:{health:1},good:[4],bad:[3],rel:{'형':[-4,'다치기 쉬운 운이라 조심하면 좋아요']},a:['쉬는 날을 먼저 잡아요','잠만 잘 자도 돼요','몸이 가벼운 때예요','힘이 넘치는 때예요'],tip:'아픈 곳이 있으면 운보다 병원이 먼저예요.'}
+,
+  {id:'lotto',n:'로또 될까?',re:/로또|복권/,nowhen:1,w:{money:1},good:[2],bad:[0],a:['꿈에서만 될 것 같아요','재미로 천 원만요','작은 건 될 만해요','운은 좋아요. 그래도 한 장만요'],tip:'당첨되면 갚을 것부터 적어 보세요. 안 돼도 그 목록은 쓸모 있어요.'},
+  {id:'getback',n:'빌려준 돈 받을 수 있을까?',re:/빌려준|빌려 준|떼인|못 받은|꿔준/,w:{money:1},good:[2,3],bad:[0],a:['이번엔 받기 어려워요','일부라도 먼저 받아요','받을 만해요','돌아올 운이에요'],why:{3:'할 말을 하면 통하는 운이에요'},tip:'언제까지 얼마를 갚을지 문자로 답을 받아 두세요.',m:1},
+  {id:'debt',n:'빚 다 갚을 수 있을까?',re:/빚|대출|카드값/,w:{money:1},good:[2],bad:[0],a:['새 빚부터 막아요','조금씩은 줄어요','눈에 띄게 줄어요','큰 덩어리를 갚을 때예요'],tip:'이자가 제일 비싼 것부터 갚으세요. 버거우면 신용회복위원회 1600-5500에서 상담받을 수 있어요.',m:1},
+  {id:'side',n:'투잡 해도 될까?',re:/투잡|부업|알바|겸업/,w:{money:.5,health:.5},good:[1,2],bad:[3],why:{3:'본업만으로도 바쁜 때예요'},a:['몸이 먼저 지쳐요','주말만 가볍게 해 봐요','해도 괜찮아요','부업이 잘 붙는 때예요'],tip:'회사에서 겸업을 허락하는지 먼저 확인하세요.'},
+  {id:'boss',n:'상사랑 안 맞는데 버텨야 돼?',re:/상사|팀장|부장|사장님|직장 ?동료|괴롭/,w:{work:1},good:[4,3],bad:[1],why:{1:'말로 부딪히기 쉬워요',3:'일한 걸 알아주는 사람이 생겨요',4:'도와주는 윗사람이 생겨요'},rel:{'월지 충':[-4,'자리가 바뀔 수 있는 운이에요']},a:['부서를 옮길 길도 찾아봐요','거리를 조금 둬요','조금만 버티면 풀려요','곧 내 편이 생겨요'],tip:'부딪힌 일은 날짜와 내용을 적어 두세요. 괴롭힘이면 참지 말고 회사나 고용노동부 1350에 알리세요.'},
+  {id:'crush',n:'썸 타는데 고백해도 돼?',re:/썸|고백|짝사랑|좋아하는 사람|나 좋아/,w:{love:1},cut:5,good:['mate',1],bad:[],why:{1:'내 매력이 잘 드러나는 운이에요'},rel:{'일지 합':[6,'마음이 통하기 쉬워요'],'일지 충':[-6,'서두르면 어긋나기 쉬워요']},a:['지금은 참아요','밥부터 한 번 더 먹어요','고백해 볼 만해요','먼저 말해도 좋아요'],tip:'상대 생일을 알면 궁합 탭에서 둘이 맞는지도 볼 수 있어요.'},
+  {id:'fam',nowhen:1,n:'가족이랑 사이 좋아질까?',re:/가족|엄마|아빠|부모|형제|언니|오빠|누나|동생|시댁|시어머니|처가|남편|아내|와이프|싸웠|싸워|화해/,kid:1,w:{love:.7,health:.3},good:[4],bad:[],why:{4:'챙겨 주고 챙김받는 운이에요'},rel:{'일지 합':[5,'가까운 사람과 마음이 맞아요'],'일지 충':[-6,'가까운 사람과 부딪히기 쉬워요'],'원진':[-4,'괜히 서운해지기 쉬워요']},a:['잠깐 떨어져 지내도 돼요','잔소리만 줄여도 나아져요','먼저 말 걸어 볼 때예요','예전처럼 편해져요'],tip:'서운했던 얘기 말고 밥 먹자는 말부터 꺼내 보세요.'},
+  // 언제냐고 묻는 질문: 앞으로 10년 중 제일 좋은 해
+  {id:'wlife',n:'내 인생 언제 풀려?',re:/언제.*(풀|피)|(풀|피)[가-힣]* ?언제|내 인생|팔자|대운/,kid:1,f:()=>whenA({w:{money:.25,work:.25,love:.25,health:.25},good:[],bad:[]},'그해가 오기 전에 하고 싶은 일 하나만 준비해 두세요.')},
+  {id:'wmoney',n:'언제쯤 돈 걱정 안 해?',re:/언제.*(돈|부자)|(돈|부자).*언제/,f:()=>whenA('money','그때까지 매달 같은 날 조금씩 떼어 모아 보세요.')},
+  {id:'wbiz',n:'장사는 언제쯤 풀려?',re:/언제.*(장사|가게|사업|손님)|(장사|가게|사업|손님).*언제|손님이? ?(없|안)|장사 ?(가 |도 )?안/,f:()=>whenA('biz','단골이 왜 다시 오는지 세 명에게만 물어보세요.')},
+  {id:'wlove',n:'애인은 언제 생겨?',re:/언제.*(애인|남친|여친|연애|남자|여자|인연|짝)|(애인|남친|여친|연애|남자 ?친구|여자 ?친구|인연).*언제/,f:()=>whenA('love','그해엔 소개해 준다는 말을 거절하지 마세요.')},
+  {id:'wmarry',n:'나 결혼은 언제 해?',re:/언제.*결혼|결혼.*언제/,f:()=>whenA('marry','지금 만나는 사람이 있으면 궁합 탭도 같이 보세요.')},
+  {id:'whouse',n:'내 집은 언제 생겨?',re:/언제.*(내 ?집|집 사|집을)|집.*언제/,f:()=>whenA('house','청약 통장과 모은 돈부터 확인해 보세요.'),m:1},
+  // 타고난 사주로 답하는 질문
+  {id:'fit',n:'나한테 맞는 일이 뭐야?',re:/맞는 ?일|적성|직업|천직|무슨 ?일|뭐 해 ?먹고/,kid:1,f:()=>{const w=CUR.saju.work;return {l:3,head:w[0],rows:[['이유',w[1]],['어울리는 분야',w[2]]]};}},
+  {id:'mate',n:'나랑 맞는 사람은 어떤 사람?',re:/맞는 ?사람|어떤 ?(사람|남자|여자)|배우자|이상형|짝꿍/,f:()=>({l:3,head:MATE_T[CUR.saju.seat].replace(/ 사람$/,' 사람이요'),rows:[['이유','내 사주에서 짝을 뜻하는 자리에 그런 사람이 있어요'],['내 사랑은',CUR.saju.love[0]+'. '+CUR.saju.love[1]]]})},
+  {id:'late',n:'말년 운은 좋아?',re:/말년|노후|늙|나이 ?들/,f:()=>{const L=CUR.life.filter(x=>x.a>=58&&x.a<88),v=Math.round(L.reduce((s,x)=>s+x.l,0)/L.length),b=[...L].sort((p,q)=>q.l-p.l)[0];return {l:v,head:['몸부터 챙기면 편안해져요','큰 걱정 없이 무난해요','갈수록 편해져요','늦복이 있어요'][v],rows:[['제일 좋은 때',`${b.a}~${b.b}세, ${LIFE[b.g]}`],['미리 할 일','오래 볼 친구 한 명과 오래 할 취미 하나를 만들어 두세요.']]};}},
+  {id:'care',n:'뭘 조심해야 돼?',re:/조심|주의|삼재|나쁜 ?일/,kid:1,yr:1,f:()=>careA()},
+  {id:'child',n:'우리 애 공부 잘할까?',re:/우리 ?(애|아이|딸|아들)|애가|자식|아들|딸(?!기)/,f:()=>({l:1,head:'아이 생일로 봐야 나와요',rows:[['보는 법','맨 아래 ‘다른 사람 생일로 보기’에 아이 생일을 넣고, 질문 탭에서 시험을 물어보세요.']]})}
+];
+const ASK_ORDER=['child','close','getback','lotto','late','wmarry','wbiz','sell','whouse','wmoney','wlove','wlife','fit','mate','care','crush','boss','debt','side','promo','hire','partner','lend','again','marry','love','biz','move','invest','house','exam','job','trip','buy','body','fam','money']; // 글로 물으면 앞에서부터 찾아요
+// 예시 질문 (사람들이 실제로 말하는 대로)
+const ASK_EX=[
+  ['인생',[['wlife','내 인생 언제 풀려?'],['care','뭘 조심해야 돼?'],['fam','가족이랑 사이 좋아질까?'],['body','건강은 괜찮을까?'],['trip','해외 나가서 살아도 돼?'],['late','말년 운은 좋아?'],['child','우리 애 공부 잘할까?']]],
+  ['돈',[['wmoney','언제쯤 돈 걱정 안 하고 살아?'],['lend','친구가 돈 빌려 달래. 빌려줘?'],['getback','빌려준 돈 받을 수 있을까?'],['debt','빚 다 갚을 수 있을까?'],['invest','나 주식 운은 있어?'],['buy','차 바꿔도 돼?'],['lotto','로또 사면 될까?']]],
+  ['일',[['job','이 회사 그만두고 옮겨도 돼?'],['boss','상사랑 안 맞는데 버텨야 돼?'],['fit','나한테 맞는 일이 뭐야?'],['hire','나 취업은 될까?'],['promo','연봉 좀 오를까?'],['side','투잡 뛰어도 될까?'],['exam','시험 붙을까?']]],
+  ['장사',[['wbiz','장사는 언제쯤 풀려?'],['biz','회사 관두고 가게 차려도 돼?'],['partner','친구랑 동업해도 돼?'],['close','가게 접어야 할까?']]],
+  ['사랑',[['wlove','애인은 언제 생겨?'],['crush','썸 타는 중인데 고백할까?'],['again','헤어진 사람 다시 만나도 돼?'],['wmarry','나 결혼은 언제 해?'],['marry','지금 만나는 사람이랑 결혼해도 돼?'],['mate','나랑 맞는 사람은 어떤 사람이야?']]],
+  ['집',[['whouse','내 집은 언제 생겨?'],['house','집 사도 돼?'],['sell','집 내놓으면 팔릴까?'],['move','이사 가면 좀 풀릴까?']]]
+];
+// 앞으로 10년 중 제일 좋은 해
+function whenA(q,tip){
+  const b=typeof q==='string'?ASK.find(x=>x.id===q):q, s=nowY()+(+todayKR().slice(5,7)>10?1:0);
+  const L=[...Array(10).keys()].map(k=>({y:s+k,S:askScore(b,pillar(s+k-4))})).sort((p,r)=>r.S.v-p.S.v||p.y-r.y), t=L[0], n=L[1], l=level(t.S.v), age=t.y-CUR.C.inp.y+1;
+  return {l,y:t.y,head:`${t.y}년이 제일 좋아요`,rows:[['그때 나이',age+'세'],['이유',t.S.up[0]||yearCopy(t.S.R.tS,level(t.S.R.total)).head+'예요'],['그다음 좋은 해',n.y+'년'],['지금 할 일',tip]],when:'그다음 좋은 해: '+n.y+'년'};
+}
+function careA(){
+  const y=CUR.askY,now=nowY(),R=evalPeriod(CUR.C,CUR.A,pillar(y-4),{short:true}),a=[...AREAS].sort((p,q)=>R.sc[p]-R.sc[q])[0],w=R.notes.find(n=>n.t==='warn'&&DAY_NOTE[n.k]),sj=sjOf(CUR.C,y),from=y===now?+todayKR().slice(5,7)-1:0;
+  const m=[...Array(12).keys()].slice(from).map(k=>({m:k+1,v:evalPeriod(CUR.C,CUR.A,monthPillarAt(Date.UTC(y,k,15)).p,{short:true}).total})).sort((p,q)=>p.v-q.v)[0];
+  const rows=[['이유',`넷 중에 ${AREA_N[a]} 운이 제일 약해요`]];if(w)rows.push(['그리고',yearNote(w.k)]);if(sj!=null)rows.push(['삼재',`${SJ_N[sj]}예요. ${SJ_T[sj].split('. ')[1]}`]);rows.push(['조심할 달',m.m+'월']);
+  return {l:level(R.total),head:{money:'돈 새는 것만 조심해요',work:'일 벌이는 것만 조심해요',love:'말다툼만 조심해요',health:'몸부터 챙겨요'}[a],rows,when:'조심할 달: '+m.m+'월'};
+}const G_GOOD=['내 뜻대로 밀고 나갈 수 있어요','솜씨를 보여 줄 일이 많아요','돈이 들어오는 운이에요','자리와 이름을 얻는 운이에요','문서와 도움 운이 들어와요'];
+const G_BAD=['돈이 새기 쉬워요','윗사람과 부딪히기 쉬워요','신경 쓸 데가 많아 집중이 흩어져요','부담이 커지는 때예요','생각이 많아 결정이 늦어져요'];
+// 운으로 답하면 안 되는 질문
+const ASK_NO=[
+  [/죽고|죽을래|자살|자해|죽어 ?버|끝내고 ?싶|살기 ?싫|사라지고 ?싶/,'많이 힘드셨겠어요','이 마음은 혼자 두지 마세요. 자살예방 상담전화 109에 전화하면 24시간 이야기를 들어 줘요. 지금 위험하면 119에 바로 연락하세요.'],
+  [/수술|임신|난임|시험관|치료|암에|암 |병원/,'이건 의사에게 물어보세요','몸에 관한 큰 결정은 운으로 답하지 않아요. 병원에서 들은 말을 먼저 따르세요.'],
+  [/자퇴|휴학|학교.*그만/,'가까운 어른과 먼저 얘기해요','왜 그만두고 싶은지 부모님이나 선생님께 먼저 말해 보세요. 이건 운으로 정하지 않는 게 좋아요.'],
+  [/소송|재판|고소|이혼|파산|상속/,'이건 전문가에게 물어보세요','사는 데 크게 남는 일이라 운으로 답하지 않아요. 대한법률구조공단 132에서 무료로 상담받을 수 있어요.']
+];
+function askScore(q,p){
+  const {C,A}=CUR,R=evalPeriod(C,A,p,{short:true}),mate=C.inp.sex==='M'?2:3,good=q.good.map(g=>g==='mate'?mate:g);
+  let v=Object.entries(q.w).reduce((s,[a,x])=>s+R.sc[a]*x,0)-(q.cut||0);const up=[],down=[];
+  for(const g of new Set([R.gS,R.gB])){
+    const own=(q.why||{})[g];if(good.includes(g)){v+=5;up.push(own||(q.good.includes('mate')&&g===mate?'인연이 들어오는 운이에요':G_GOOD[g]));}
+    else if(q.bad.includes(g)){v-=5;down.push(own||G_BAD[g]);}
+  }
+  for(const n of R.notes){const r=(q.rel||{})[n.k];if(r){v+=r[0];(r[0]>0?up:down).push(r[1]);}}
+  for(const [s,t] of starsOf(C))if(q.star&&q.star[s]){v+=3;up.push(q.star[s]);}
+  if(q.inv)return {v:Math.round(Math.max(30,Math.min(97,138-v))),up:down,down:up,R}; // 접을까 물을 때는 장사 운이 약할수록 정리하기 좋은 때예요
+  return {v:Math.round(Math.max(30,Math.min(97,v))),up,down,R};
+}
+const nowY=()=>+todayKR().slice(0,4);
+function askYear(){$('t-ask').querySelectorAll('[data-yy]').forEach(b=>{const on=+b.dataset.yy===CUR.askY;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+function renderAsk(){
+  const y=nowY();CUR.askY=CUR.askY||(+todayKR().slice(5,7)>10?y+1:y);
+  $('t-ask').innerHTML=`<div class="hero" style="padding-bottom:20px"><strong>뭐가 궁금해요?</strong><p class="lead" style="margin-top:8px">사주 보러 가서 묻듯이 물어보세요</p></div>
+  <div class="askr"><input type="text" id="askIn" maxlength="40" autocomplete="off" enterkeyhint="go" aria-label="궁금한 것" placeholder="여기에 직접 써 보세요"><button type="button" class="btn" id="askGo">묻기</button></div>
+  <div class="seg y3" role="group" aria-label="언제">${['올해','내년','내후년'].map((n,i)=>`<button type="button" data-yy="${y+i}">${n}</button>`).join('')}</div>
+  <div id="ans" aria-live="polite"></div>
+  <h2 style="margin-bottom:4px">예시 질문</h2><p class="note">뭘 물어볼지 모르겠으면 하나 눌러 보세요.</p>
+  ${CUR.age>=KID?`<div class="seg cats" role="group" aria-label="예시 질문 종류">${ASK_EX.map((c,i)=>`<button type="button" data-cat="${i}">${c[0]}</button>`).join('')}</div>`:''}<div class="exs" id="exs"></div>
+  <p class="note" style="margin:18px 0 32px">질문은 저장하지도, 어디로 보내지도 않아요.</p>`;
+  askCat(0);  askYear();
+}
+function askCat(i){
+  const L=CUR.age>=KID?ASK_EX[i][1]:ASK_EX.flatMap(c=>c[1]).filter(x=>ASK.find(q=>q.id===x[0]).kid);
+  $('t-ask').querySelectorAll('[data-cat]').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i);});
+  $('exs').innerHTML=L.map(([id,t])=>`<button type="button" data-q="${id}"><span>“${t}”</span>${ARW(1)}</button>`).join('');markQ(CUR.ans&&CUR.ans.id);
+}
+function showAns(html){$('ans').innerHTML=`<div class="ans">${html}</div>`;showTab('ask');$('ans').firstChild.scrollIntoView({block:'start',behavior:CALM?'auto':'smooth'});}
+function askText(){
+  const t=$('askIn').value.trim();if(!t){$('askIn').focus();return;}
+  $('askIn').blur();
+  const no=ASK_NO.find(x=>x[0].test(t));
+  if(no){CUR.ans=null;markQ('');return showAns(`<strong>${no[1]}</strong><p>${no[2]}</p>`);}
+  const y=nowY(),ym=/(20\d\d)/.exec(t),d=/내후년/.test(t)?2:/내년|다음 ?해/.test(t)?1:/올해|이번 ?(해|달)|금년/.test(t)?0:ym?+ym[1]-y:null;
+  if(d!=null&&(d<0||d>2)){CUR.ans=null;markQ('');return showAns(`<strong>올해부터 내후년까지만 답해요</strong><p>더 먼 해는 내 사주 탭의 인생의 흐름에서 볼 수 있어요.</p>`);}
+  if(d!=null){CUR.askY=y+d;askYear();}
+  const id=ASK_ORDER.find(k=>ASK.find(q=>q.id===k).re.test(t)),q=ASK.find(x=>x.id===id);
+  if(q&&CUR.age<KID&&!q.kid){CUR.ans=null;markQ('');return showAns('<strong>이건 어른이 되면 다시 물어봐요</strong><p>지금은 아래 예시 질문을 눌러 보세요.</p>');}
+  if(!q){CUR.ans=null;markQ('');return showAns('<strong>아직 이 질문은 못 알아들어요</strong><p>집, 이직, 장사, 연애, 시험, 돈처럼 짧게 써 보거나 아래 예시를 눌러 보세요.</p>');}
+  $('askIn').value='';ask(id,t);
+}
+const markQ=id=>$('t-ask').querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===id));
+function ask(id,text){
+  const q=ASK.find(x=>x.id===id),y=CUR.askY,now=nowY();
+  if(q.f){
+    const r=q.f(),qt=text||q.n;CUR.ans={id,raw:qt,q:qt,y:r.y||y,l:r.l,head:r.head,when:r.when||r.rows[r.rows.length-1][1].split('. ')[0]};markQ(id);buzz(12);
+    return showAns(`<p class="aq">${esc(qt)}${q.yr&&!/올해|내년|내후년|20\d\d/.test(qt)?` (${['올해','내년','내후년'][y-now]})`:''}</p><strong>${r.head}</strong><ul>${r.rows.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>${q.m?'<p class="note">재미로 보는 답이에요. 계약이나 돈 문제는 직접 따져 보고 정하세요.</p>':''}`);
+  }
+  const S=askScore(q,pillar(y-4)),l=level(S.v),nm=['올해','내년','내후년'][y-now],sj=sjOf(CUR.C,y);
+  const from=y===now?+todayKR().slice(5,7)-1:0;
+  const ms=[...Array(12).keys()].slice(from).map(k=>({m:k+1,v:askScore(q,monthPillarAt(Date.UTC(y,k,15)).p).v}));
+  const best=[...ms].sort((a,b)=>b.v-a.v).slice(0,2).filter(x=>level(x.v)>0).sort((a,b)=>a.m-b.m), low=[...ms].sort((a,b)=>a.v-b.v)[0];
+  const later=[1,2,3,4].map(k=>({y:now+k,v:askScore(q,pillar(now+k-4)).v})).filter(x=>x.y!==y).sort((a,b)=>b.v-a.v)[0];
+  const area=Object.keys(q.w)[0],plain=`${nm} ${AREA_N[area]} 운이 ${['약한 편이에요','보통이에요','좋은 편이에요','아주 좋아요'][level(S.R.sc[area])]}`;
+  const up=[...new Set(S.up)],down=[...new Set(S.down)],good=l>=2,first=(good?up:down)[0]||plain,second=(good?down:up)[0];
+  const rows=[['이유',first+(second?`. ${good?'다만':'그래도'} ${second}`:'')]];
+  if(!q.nowhen&&!q.inv&&ms.length>2&&best.length)rows.push([good?'좋은 달':'그나마 나은 달',best.map(x=>x.m+'월').join(', ')+(low.m!==best[0].m&&level(low.v)===0?` (${low.m}월은 피해요)`:'')]);
+  if(!q.nowhen&&!q.inv&&!good&&later&&later.v>=S.v+5&&level(later.v)>l)rows.push(['더 좋은 해',`${later.y}년`]);
+  if(sj!=null&&!good&&!q.inv&&(q.m||['job','move','trip','marry'].includes(id)))rows.push(['삼재',`${y}년은 ${SJ_N[sj]}라 서두르지 않는 게 좋아요`]);
+  rows.push(['먼저 할 일',q.tip]);
+  const head=q.a[l],qt=text||(nm+' '+q.n);
+  CUR.ans={id,q:qt.length>24?qt.slice(0,23)+'…':qt,y,l,v:S.v,head,when:rows.find(r=>/달$/.test(r[0]))?rows.find(r=>/달$/.test(r[0])).join(': '):''};CUR.ans.raw=text||q.n;if(text)CUR.ans.q=text;
+  markQ(id);buzz(12);
+  showAns(`${sky(l)}<p class="aq">${esc(qt)}${text&&!/올해|내년|내후년|20\d\d/.test(text)?` (${nm})`:''}</p><strong>${head}</strong><ul>${rows.map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('')}</ul>${q.m?'<p class="note">재미로 보는 답이에요. 계약이나 돈 문제는 직접 따져 보고 정하세요.</p>':''}`);
+}
+
 /* ───────── 궁합 ───────── */
 // 링크에는 생일 대신 태어난 날의 글자, 띠, 힘이 되는 기운 두 개, 별명만 들어가요
 let MATE=null, PAIRING=false;
@@ -1134,6 +1284,7 @@ function card(){
   const nk=CUR.C.inp.nick, own=nk?nk+'의 ':'나의 ';
   if(TAB==='year'){const R=CUR.year;return {top:own+'2027년 운세',bg:'#141011',art:YEAR_ART(level(R.total)),big:CUR.yearCopy.head,R,foot:'기대되는 달: '+CUR.bestM.map(x=>x.m+'월').join(', ')};}
   if(TAB==='me'){const s=DM_TEXT[CUR.A.dm];return {top:own+'사주',say:['돈복: '+CUR.saju.money[0],'일: '+CUR.saju.work[0],(CUR.age<KID?'친구: ':'사랑: ')+CUR.saju.love[0]],bg:'#141011',art:ME_ART(CUR.A.dm),big:s[0]+' 같은 사람',foot:s[1].split('. ')[0].replace(/\.$/,'')+'.'};}
+  if(TAB==='ask'){const a=CUR.ans;return {top:a.q,bg:'#141011',art:moonIn(170,108,82,FULL[a.l]),big:a.head,foot:a.when||a.y+'년 운으로 본 답이에요'};}
   if(TAB==='pair'){const {R,l}=CUR.pair;return {top:pairTitle()+' 궁합',bg:'#141011',art:PAIR_ART(l),big:PAIR_HEAD[l],R,rows:PAIR_N.map((n,i)=>[n,level(R.sc[i])]),foot:DM_TEXT[R.a][0]+' 같은 사람, '+DM_TEXT[R.b][0]+' 같은 사람'};}
   const q=CUR.day;return {top:own+`${q.M}월 ${q.D}일 운세`,bg:'#141011',art:moonIn(170,108,82,FULL[level(q.R.total)]),big:q.T.head,R:q.R,foot:'하면 좋아요: '+q.T.todo};
 }
