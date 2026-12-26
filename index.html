@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>오늘의 운세 · 2027 신년운세</title>
+<title>운수 좋은 날 · 오늘 운세와 사주</title>
 <meta name="description" content="생일만 넣으면 오늘 어떤 날인지, 뭘 하면 좋고 뭘 조심할지 쉬운 말로 알려 주는 운세. 2027년 신년운세와 평생 사주, 궁합도 있어요. 로그인 없이 써요.">
-<meta property="og:title" content="오늘의 운세 · 2027 신년운세">
-<meta property="og:description" content="생일만 넣으면 끝. 오늘 운세, 신년운세, 궁합까지 쉬운 말로 알려 줘요.">
+<meta property="og:title" content="운수 좋은 날 · 오늘 운세와 사주">
+<meta property="og:description" content="오늘은 운수 좋은 날일까? 생일만 넣으면 오늘 운세, 2027 신년운세, 사주, 궁합까지 바로 나와요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sy-ji.github.io/saju/">
-<meta property="og:image" content="https://sy-ji.github.io/saju/og.png">
+<meta property="og:image" content="https://sy-ji.github.io/saju/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@ b{font-weight:600}
 /* 첫 화면 */
 #home{text-align:center}
 #home .art{width:calc(100% + 48px);margin:0 -24px -26px}
-#home h1+p{color:var(--sub);margin-top:4px}
+#home h1{text-wrap:balance;word-break:keep-all}#home h1+p{color:var(--sub);margin-top:4px}
 .form{text-align:left;margin-top:22px}
 .q{display:block;font-size:15px;color:var(--sub);margin-top:20px}
 .q:first-child{margin-top:0}.q small{font-size:15px}
@@ -243,7 +243,7 @@ footer{margin-top:36px;font-size:15px;color:var(--sub);text-align:center}
 
 <div id="home">
   <div id="homeArt"></div>
-  <h1 id="homeT">오늘 내 운세 어때?</h1>
+  <h1 id="homeT">오늘은 운수 좋은 날일까?</h1>
   <p id="homeS">달이 찰수록 운이 좋은 날이에요</p>
   <div class="form">
     <button class="btn sub hidden" id="back" type="button" style="margin:0 0 22px">내 결과로 돌아가기</button>
@@ -608,7 +608,7 @@ function samjae(birthBr,yearBr){const start=[2,11,8,5][birthBr%4];const ph=mod(y
 /* ───────── 쉬운 말 ───────── */
 function level(v){return v>=78?3:v>=68?2:v>=57?1:0;}
 const LV_WORD=['조심','보통','좋음','최고'];
-const LV_DAY=['천천히 가는 날','무난한 날','기분 좋은 날','운이 활짝 열린 날'];
+const LV_DAY=['천천히 가는 날','무난한 날','기분 좋은 날','운수 좋은 날'];
 const LV_YEAR=['숨 고르는 해','차근차근 가는 해','잘 풀리는 해','활짝 피는 해'];
 const AREA_N={money:'돈',work:'일',love:'사랑',health:'건강'};
 const DAY_DO=['미뤄 둔 일 하나 끝내기','쓸 돈 미리 정해 두기','만들고 싶던 것 시작하기','떠오른 생각 바로 메모하기','밖에 나가 사람 만나기','밀린 계산과 정리 끝내기','급한 일 하나부터 끝내기','약속 지키기, 서류 처리하기','조용히 공부하고 계획 세우기','모르는 건 바로 물어보기'];
@@ -625,6 +625,7 @@ const LOW_DO=['하던 일만 차분히 하기','','맛있는 것 먹고 일찍 �
 function dayCopy(tg,l){
   if(l>=2&&TONE[tg]<0)return {head:LV_DAY[l],say:GOOD_SAY[tg],todo:DAY_DO[tg],tag:''};
   if(l===0&&TONE[tg]>=0)return {head:LV_DAY[0],say:'무리하지 말고 하던 일만 해도 충분한 날이에요. 큰 결정은 며칠 뒤로 미뤄도 괜찮아요.',todo:LOW_DO[tg],tag:''};
+  if(l===3)return {head:LV_DAY[3],say:DAY_TEXT[TG[tg]],todo:DAY_DO[tg],tag:DAY_HEAD[tg]};
   return {head:DAY_HEAD[tg],say:DAY_TEXT[TG[tg]],todo:DAY_DO[tg],tag:LV_DAY[l]};
 }
 function yearCopy(tg,l){
@@ -1270,7 +1271,7 @@ async function sendLink(){
 }
 function homeText(){
   const g=!OTHER&&MATE&&!CUR,p=PAIRING;
-  $('homeT').textContent=p?'누구와 궁합을 볼까?':g?`${MATE.n?nim(MATE.n)+'이':'친구가'} 궁합을 물어봐요`:'오늘 내 운세 어때?';
+  $('homeT').textContent=p?'누구와 궁합을 볼까?':g?`${MATE.n?nim(MATE.n)+'이':'친구가'} 궁합을 물어봐요`:'오늘은 운수 좋은 날일까?';
   $('homeS').textContent=p?'상대의 생일을 넣어 주세요':g?'내 생일만 넣으면 바로 나와요':'달이 찰수록 운이 좋은 날이에요';
   $('go').textContent=p||g?'궁합 보기':'내 운세 보기';
 }
@@ -1298,7 +1299,7 @@ function putText(t,ok){
 }
 async function drawCard(){
   const c=card(), cv=$('cv'), x=cv.getContext('2d'), S='"Gowun Batang","Nanum Myeongjo",Batang,serif', F='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  try{await Promise.race([Promise.all([document.fonts.load('700 80px "Gowun Batang"',c.big+'0123456789점오늘내운세어때?의·생일만넣으면끝'),document.fonts.load('400 40px "IBM Plex Sans KR"',c.top+c.foot)]),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
+  try{await Promise.race([Promise.all([document.fonts.load('700 80px "Gowun Batang"',c.big+'0123456789점운수좋은날·생일만넣으면끝'),document.fonts.load('400 40px "IBM Plex Sans KR"',c.top+c.foot)]),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
   const fit=(s,y,size,w,color,f=F,max=900)=>{x.fillStyle=color;do{x.font=`${w} ${size}px ${f}`;size-=2;}while(x.measureText(s).width>max&&size>24);x.fillText(s,540,y);};
   const ink='#f1ebe2',sub='#c9beb4';
   x.textAlign='center';x.fillStyle=c.bg;x.fillRect(0,0,1080,1080);x.strokeStyle='#f1ebe240';x.lineWidth=2;x.strokeRect(36,36,1008,1008);
@@ -1312,7 +1313,7 @@ async function drawCard(){
   }else{fit(c.big,780,78,700,ink,S);fit(c.foot,856,40,400,sub);}
   x.fillStyle='#f1ebe240';x.fillRect(126,926,828,2);
   const web=/^https:/.test(location.href)?location.host+location.pathname.replace(/index\.html$|\/$/g,''):'';
-  fit('오늘의 운세 · 생일만 넣으면 끝',web?982:994,40,700,ink,S);if(web)fit(web,1024,28,400,sub);
+  fit('운수 좋은 날 · 생일만 넣으면 끝',web?982:994,40,700,ink,S);if(web)fit(web,1024,28,400,sub);
   return cv;
 }async function shareImage(){
   const cv=await drawCard();cv.toBlob(async b=>{
